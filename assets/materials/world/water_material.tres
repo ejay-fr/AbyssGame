@@ -1,0 +1,50 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bdfcbotyadfvc"]
+
+[ext_resource type="Shader" uid="uid://078mhjqxyf72" path="res://shaders/water.gdshader" id="1_gv4yc"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iwvrk"]
+noise_type = 3
+frequency = 0.004
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iwvrk"]
+noise = SubResource("FastNoiseLite_iwvrk")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l1di3"]
+noise = SubResource("FastNoiseLite_iwvrk")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ivumv"]
+noise = SubResource("FastNoiseLite_iwvrk")
+seamless = true
+as_normal_map = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gv4yc")
+shader_parameter/deep_color = Color(0.012, 0.075, 0.13, 1)
+shader_parameter/shallow_color = Color(0.08, 0.45, 0.55, 1)
+shader_parameter/crest_color = Color(0.07517082, 0.43651325, 0.52987885, 1)
+shader_parameter/ocean_time = 0.0
+shader_parameter/wave_height = 0.5
+shader_parameter/wave_length = 24.0
+shader_parameter/wave_speed = 0.4770000226575
+shader_parameter/steepness = 3.03
+shader_parameter/normal_map_1 = SubResource("NoiseTexture2D_l1di3")
+shader_parameter/normal_map_2 = SubResource("NoiseTexture2D_ivumv")
+shader_parameter/distortion_map = SubResource("NoiseTexture2D_iwvrk")
+shader_parameter/normal_scale_1 = 0.12800000538148
+shader_parameter/normal_scale_2 = 0.33300001511898003
+shader_parameter/normal_strength = 1.125
+shader_parameter/normal_speed_1 = 0.025
+shader_parameter/normal_speed_2 = 0.015
+shader_parameter/distortion_scale = 0.008
+shader_parameter/distortion_strength = 8.0
+shader_parameter/refraction_strength = 0.015
+shader_parameter/absorption_strength = 0.35
+shader_parameter/shallow_alpha = 0.12
+shader_parameter/roughness_value = 0.0
+shader_parameter/fresnel_strength = 0.45
+shader_parameter/crest_strength = 0.405

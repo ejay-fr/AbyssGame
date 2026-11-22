@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cqwljibgml5w6"]
+
+[ext_resource type="Script" uid="uid://djyd864se0gei" path="res://scripts/boat/buoyancy_controller.gd" id="1_3x3fu"]
+[ext_resource type="Script" uid="uid://cu1cvq04pkjui" path="res://scripts/boat/boat.gd" id="1_ijy6n"]
+[ext_resource type="Script" uid="uid://c5re76u3y63b7" path="res://scripts/boat/boat_audio_controller.gd" id="2_838qw"]
+[ext_resource type="PackedScene" uid="uid://c3ogxxdwscytn" path="res://prefabs/world/boat_seat.tscn" id="2_ijy6n"]
+[ext_resource type="AudioStream" uid="uid://d21p1draajroq" path="res://assets/audio/boat/boat_engine_idle.ogg" id="4_g0hp6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ma0f6"]
+size = Vector3(2, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ma0f6"]
+size = Vector3(2, 1, 5)
+
+[node name="boat" type="RigidBody3D" unique_id=175605955]
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.8, 0)
+freeze_mode = 1
+script = ExtResource("1_ijy6n")
+engine_force = 10.0
+reverse_force = 10.0
+steering_torque = 2.0
+
+[node name="audio_controller" type="Node" parent="." unique_id=69785597 node_paths=PackedStringArray("boat", "boat_sounds")]
+script = ExtResource("2_838qw")
+boat = NodePath("..")
+boat_sounds = NodePath("../boat_sounds")
+
+[node name="buoyancy_controller" type="Node" parent="." unique_id=1372181750 node_paths=PackedStringArray("buoyancy_points")]
+script = ExtResource("1_3x3fu")
+buoyancy_points = NodePath("../buoyancy_points")
+submerge_depth = 0.2
+
+[node name="boat_sounds" type="Node3D" parent="." unique_id=2134608753]
+
+[node name="engine" type="AudioStreamPlayer3D" parent="boat_sounds" unique_id=524622301]
+stream = ExtResource("4_g0hp6")
+volume_db = -11.584
+bus = &"SFX"
+attenuation_filter_cutoff_hz = 20500.0
+
+[node name="seats" type="Node3D" parent="." unique_id=1605082259]
+
+[node name="driver_seat" parent="seats" unique_id=1041608932 node_paths=PackedStringArray("boat") instance=ExtResource("2_ijy6n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.00420928)
+boat = NodePath("../..")
+
+[node name="buoyancy_points" type="Node3D" parent="." unique_id=1575030427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49504942, 0)
+
+[node name="Marker3D" type="Marker3D" parent="buoyancy_points" unique_id=597223915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, 2.5)
+
+[node name="Marker3D11" type="Marker3D" parent="buoyancy_points" unique_id=882942966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2.5)
+
+[node name="Marker3D12" type="Marker3D" parent="buoyancy_points" unique_id=712370350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2.5)
+
+[node name="Marker3D2" type="Marker3D" parent="buoyancy_points" unique_id=1403720724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, -2.5)
+
+[node name="Marker3D5" type="Marker3D" parent="buoyancy_points" unique_id=1129066851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, 0)
+
+[node name="Marker3D6" type="Marker3D" parent="buoyancy_points" unique_id=2132470574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, 0)
+
+[node name="Marker3D3" type="Marker3D" parent="buoyancy_points" unique_id=726054241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, -2.5)
+
+[node name="Marker3D7" type="Marker3D" parent="buoyancy_points" unique_id=1499029475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, -0.8514297)
+
+[node name="Marker3D8" type="Marker3D" parent="buoyancy_points" unique_id=897157011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, 1.4602954)
+
+[node name="Marker3D9" type="Marker3D" parent="buoyancy_points" unique_id=127902020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0043594, -0.5, -0.8514297)
+
+[node name="Marker3D10" type="Marker3D" parent="buoyancy_points" unique_id=163502929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0043594, -0.5, 1.4602954)
+
+[node name="Marker3D4" type="Marker3D" parent="buoyancy_points" unique_id=1498560547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.5, 2.5)
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=396789439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49504942, 0)
+mesh = SubResource("BoxMesh_ma0f6")
+
+[node name="collider" type="CollisionShape3D" parent="." unique_id=942804590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49504942, 0)
+shape = SubResource("BoxShape3D_ma0f6")
+
+[node name="seat_leave_position" type="Marker3D" parent="." unique_id=796261789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1521502, -1.4672334)

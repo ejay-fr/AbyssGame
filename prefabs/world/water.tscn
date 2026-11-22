@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cxrv06d3tcdl3"]
+
+[ext_resource type="Material" uid="uid://bdfcbotyadfvc" path="res://assets/materials/world/water_material.tres" id="1_l1di3"]
+[ext_resource type="Script" uid="uid://bwbm4yguyndug" path="res://scripts/boat/water.gd" id="2_l1di3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ma0f6"]
+material = ExtResource("1_l1di3")
+size = Vector2(64, 64)
+subdivide_width = 128
+subdivide_depth = 128
+
+[node name="water" type="MeshInstance3D" unique_id=1766296329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2401948, 0)
+mesh = SubResource("PlaneMesh_ma0f6")
+script = ExtResource("2_l1di3")

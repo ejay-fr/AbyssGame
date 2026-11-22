@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://ce7m86vjo37as"]
+
+[ext_resource type="Script" uid="uid://bd4sofxi43kox" path="res://scripts/main_menu/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="AudioStream" uid="uid://dldsxbagvqpry" path="res://assets/audio/ui/ui_player_joined.ogg" id="3_8ln24"]
+[ext_resource type="AudioStream" uid="uid://d4bpux8fa1cco" path="res://assets/audio/ui/ui_player_left.ogg" id="4_rtw2f"]
+[ext_resource type="AudioStream" uid="uid://cuhopt3l3cryi" path="res://assets/audio/ui/ui_new_lobby_chat.ogg" id="5_oa1go"]
+[ext_resource type="AudioStream" uid="uid://b2gatvdfcew7l" path="res://assets/audio/ui/ui_error.ogg" id="6_rtw2f"]
+[ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="8_tbmy8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tbmy8"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jk1qb"]
+sky_material = SubResource("ProceduralSkyMaterial_tbmy8")
+
+[sub_resource type="Environment" id="Environment_5dd4i"]
+background_mode = 2
+sky = SubResource("Sky_jk1qb")
+glow_enabled = true
+
+[node name="Node" type="Node" unique_id=959462586]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1805493228]
+environment = SubResource("Environment_5dd4i")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=580774699]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Node3D" type="Node3D" parent="." unique_id=607664684]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1894002489]
+transform = Transform3D(0.94832367, -0.14896551, -0.28016335, 0, 0.88294756, -0.46947157, 0.31730464, 0.445211, 0.8373201, 0.875, 0.047, 0)
+
+[node name="ocean" parent="Node3D" unique_id=948018561 node_paths=PackedStringArray("target") instance=ExtResource("8_tbmy8")]
+target = NodePath("..")
+
+[node name="main_menu" type="Control" parent="." unique_id=1769147845 node_paths=PackedStringArray("menus")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+menus = [NodePath("menus/play"), NodePath("")]
+
+[node name="button_list" type="VBoxContainer" parent="main_menu" unique_id=1198278933]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -46.5
+offset_right = -24.0
+offset_bottom = 46.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="main_menu/button_list" unique_id=1817904947]
+layout_mode = 2
+text = "Abyss"
+horizontal_alignment = 1
+
+[node name="play" type="Button" parent="main_menu/button_list" unique_id=1391218881]
+layout_mode = 2
+text = "Play"
+
+[node name="coop" type="Button" parent="main_menu/button_list" unique_id=487301096]
+layout_mode = 2
+disabled = true
+text = "CO-OP"
+
+[node name="menus" type="Control" parent="main_menu" unique_id=1698678358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="play" type="TabContainer" parent="main_menu/menus" unique_id=1455992978]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -385.0
+offset_top = -220.0
+offset_right = 385.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="player_joined" type="AudioStreamPlayer" parent="main_menu" unique_id=1531494675]
+stream = ExtResource("3_8ln24")
+bus = &"SFX"
+
+[node name="player_left" type="AudioStreamPlayer" parent="main_menu" unique_id=1589948161]
+stream = ExtResource("4_rtw2f")
+bus = &"SFX"
+
+[node name="new_chat" type="AudioStreamPlayer" parent="main_menu" unique_id=310096445]
+stream = ExtResource("5_oa1go")
+bus = &"SFX"
+
+[node name="error" type="AudioStreamPlayer" parent="main_menu" unique_id=1596667970]
+stream = ExtResource("6_rtw2f")
+bus = &"SFX"
+
+[connection signal="pressed" from="main_menu/button_list/play" to="main_menu" method="_on_play_pressed"]

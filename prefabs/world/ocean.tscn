@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b07oqdv3ijw1v"]
+
+[ext_resource type="Script" uid="uid://oc02d206he21" path="res://scripts/world/ocean.gd" id="1_i30bt"]
+[ext_resource type="Material" uid="uid://bdfcbotyadfvc" path="res://assets/materials/world/water_material.tres" id="2_vu8ms"]
+
+[node name="ocean" type="Node3D" unique_id=948018561]
+script = ExtResource("1_i30bt")
+ocean_material = ExtResource("2_vu8ms")

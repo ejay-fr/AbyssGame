@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bl8jbrsp063jh"]
+
+[ext_resource type="Script" uid="uid://bbwohfdhjrifl" path="res://scripts/world/game_world.gd" id="1_bl13t"]
+[ext_resource type="PackedScene" uid="uid://dsesg26ji4wb0" path="res://prefabs/player/player.tscn" id="1_errlg"]
+[ext_resource type="AudioStream" uid="uid://byyj8oco68vdl" path="res://assets/audio/ambience/ocean/ocean_waves_loop.ogg" id="2_yk7ts"]
+[ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="4_74lek"]
+[ext_resource type="PackedScene" uid="uid://cfnr4m24meu5w" path="res://prefabs/props/buoy.tscn" id="5_j5jx5"]
+[ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="5_lpvoh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j5jx5"]
+sky_top_color = Color(0.15855417, 0.19773602, 0.24993038, 1)
+sky_horizon_color = Color(0.51329106, 0.5216526, 0.5383848, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.5137255, 0.52156866, 0.5372549, 1)
+
+[sub_resource type="Sky" id="Sky_iyx0m"]
+sky_material = SubResource("ProceduralSkyMaterial_j5jx5")
+
+[sub_resource type="Environment" id="Environment_iyx0m"]
+background_mode = 2
+sky = SubResource("Sky_iyx0m")
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0623
+volumetric_fog_albedo = Color(0.6039216, 0.6313726, 0.6627451, 1)
+volumetric_fog_emission = Color(0.12774652, 0.19369468, 0.20102209, 1)
+volumetric_fog_ambient_inject = 1.04
+
+[node name="game_world" type="Node3D" unique_id=896353136]
+script = ExtResource("1_bl13t")
+
+[node name="ambience" type="Node" parent="." unique_id=1192309909]
+
+[node name="ocean_waves" type="AudioStreamPlayer" parent="ambience" unique_id=1842891125]
+stream = ExtResource("2_yk7ts")
+autoplay = true
+bus = &"Ambience"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1876691862]
+environment = SubResource("Environment_iyx0m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1384245461]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="ocean" parent="." unique_id=948018561 node_paths=PackedStringArray("target") instance=ExtResource("5_lpvoh")]
+target = NodePath("..")
+high_lod = 128
+mid_lod = 64
+low_lod = 16
+
+[node name="boat" parent="." unique_id=175605955 instance=ExtResource("4_74lek")]
+transform = Transform3D(0.027804509, 0, 0.99961346, 0, 1, 0, -0.99961346, 0, 0.027804509, -0.14319897, -1.1394849, 0.019005299)
+mass = 25.366
+engine_force = 76.0
+reverse_force = 21.0
+steering_torque = 15.0
+
+[node name="buoyancy_controller" parent="boat" index="1" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
+ocean = NodePath("../../ocean")
+
+[node name="buoy" parent="." unique_id=1938136583 instance=ExtResource("5_j5jx5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 0)
+mass = 15.0
+
+[node name="buoyancy_controller" parent="buoy" index="0" unique_id=1994462292 node_paths=PackedStringArray("ocean")]
+ocean = NodePath("../../ocean")
+submerge_depth = 0.2
+
+[node name="player" parent="." unique_id=1403892586 instance=ExtResource("1_errlg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[editable path="boat"]
+[editable path="buoy"]

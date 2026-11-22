@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cfnr4m24meu5w"]
+
+[ext_resource type="Script" uid="uid://djyd864se0gei" path="res://scripts/boat/buoyancy_controller.gd" id="1_onn74"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ma0f6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ma0f6"]
+
+[node name="buoy" type="RigidBody3D" unique_id=1938136583]
+
+[node name="buoyancy_controller" type="Node" parent="." unique_id=1994462292 node_paths=PackedStringArray("buoyancy_points")]
+script = ExtResource("1_onn74")
+buoyancy_points = NodePath("../buoyancy_points")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=782492459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79362494, 0)
+mesh = SubResource("CapsuleMesh_ma0f6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=221864877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79362494, 0)
+shape = SubResource("CapsuleShape3D_ma0f6")
+
+[node name="buoyancy_points" type="Node3D" parent="." unique_id=448666263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79362494, 0)
+
+[node name="Marker3D" type="Marker3D" parent="buoyancy_points" unique_id=840942863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Marker3D6" type="Marker3D" parent="buoyancy_points" unique_id=1012762749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5059979, -0.4917729, 0)
+
+[node name="Marker3D7" type="Marker3D" parent="buoyancy_points" unique_id=600716595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49931073, -0.4917729, 0)
+
+[node name="Marker3D8" type="Marker3D" parent="buoyancy_points" unique_id=1318533540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41906452, -0.76817703, 0)
+
+[node name="Marker3D9" type="Marker3D" parent="buoyancy_points" unique_id=1531409321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35887957, -0.8573397, 0)
+
+[node name="Marker3D2" type="Marker3D" parent="buoyancy_points" unique_id=224378904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5064242, 0.5018866)
+
+[node name="Marker3D3" type="Marker3D" parent="buoyancy_points" unique_id=2108149139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5064242, -0.50296295)
+
+[node name="Marker3D4" type="Marker3D" parent="buoyancy_points" unique_id=1657049258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.76992685, -0.42233896)
+
+[node name="Marker3D5" type="Marker3D" parent="buoyancy_points" unique_id=1656444178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.86234945, 0.35047096)

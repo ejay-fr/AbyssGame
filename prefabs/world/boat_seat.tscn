@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c3ogxxdwscytn"]
+
+[ext_resource type="Script" uid="uid://pxjh4hctbwkf" path="res://scripts/interaction/interactions/boat_seat.gd" id="1_yavt2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ma0f6"]
+height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l183m"]
+albedo_color = Color(0.88464767, 0.8224657, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fmhg2"]
+height = 0.15
+
+[node name="boat_seat" type="StaticBody3D" unique_id=2083420852]
+script = ExtResource("1_yavt2")
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=793512083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("CylinderMesh_ma0f6")
+surface_material_override/0 = SubResource("StandardMaterial3D_l183m")
+
+[node name="collider" type="CollisionShape3D" parent="." unique_id=1271732877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+shape = SubResource("CylinderShape3D_fmhg2")

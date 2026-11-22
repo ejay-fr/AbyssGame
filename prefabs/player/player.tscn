@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dsesg26ji4wb0"]
+
+[ext_resource type="Script" uid="uid://ch8gngd3cty44" path="res://scripts/player/player.gd" id="1_sxsrd"]
+[ext_resource type="Script" uid="uid://d4kykl7unu5ca" path="res://scripts/interaction/interaction_controller.gd" id="2_binfn"]
+[ext_resource type="Script" uid="uid://c2cf4ii1adsyi" path="res://scripts/player/player_look.gd" id="2_rdx4y"]
+[ext_resource type="Script" uid="uid://co4g67hvn7ib7" path="res://scripts/player/camera_bob.gd" id="4_binfn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ma0f6"]
+radius = 0.3
+
+[node name="player" type="CharacterBody3D" unique_id=1403892586 groups=["players"]]
+physics_interpolation_mode = 2
+collision_layer = 2
+platform_on_leave = 2
+script = ExtResource("1_sxsrd")
+
+[node name="interaction_controller" type="Node" parent="." unique_id=505895763 node_paths=PackedStringArray("player", "interact_ray")]
+script = ExtResource("2_binfn")
+player = NodePath("..")
+interact_ray = NodePath("../head/camera_bob/camera/interact_ray")
+
+[node name="nametag" type="Label3D" parent="." unique_id=1919363665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0866845, 0)
+visible = false
+billboard = 1
+modulate = Color(0, 0.862054, 0.08999396, 1)
+text = "display_name"
+font_size = 18
+outline_size = 2
+
+[node name="head" type="Node3D" parent="." unique_id=1966787029 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("2_rdx4y")
+player = NodePath("..")
+
+[node name="camera_bob" type="Node3D" parent="head" unique_id=180306588 node_paths=PackedStringArray("player")]
+script = ExtResource("4_binfn")
+player = NodePath("../..")
+
+[node name="camera" type="Camera3D" parent="head/camera_bob" unique_id=1795232886]
+
+[node name="interact_ray" type="RayCast3D" parent="head/camera_bob/camera" unique_id=217226615]
+target_position = Vector3(0, 0, -2.5)
+
+[node name="collider" type="CollisionShape3D" parent="." unique_id=1672660595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_ma0f6")
