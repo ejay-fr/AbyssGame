@@ -1,0 +1,22 @@
+[gd_resource type="Environment" format=3 uid="uid://dfo46m1buxeb2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j5jx5"]
+sky_top_color = Color(0.15855417, 0.19773602, 0.24993038, 1)
+sky_horizon_color = Color(0.51329106, 0.5216526, 0.5383848, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.5137255, 0.52156866, 0.5372549, 1)
+
+[sub_resource type="Sky" id="Sky_iyx0m"]
+sky_material = SubResource("ProceduralSkyMaterial_j5jx5")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_iyx0m")
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0623
+volumetric_fog_albedo = Color(0.6039216, 0.6313726, 0.6627451, 1)
+volumetric_fog_emission = Color(0.12774652, 0.19369468, 0.20102209, 1)
+volumetric_fog_ambient_inject = 1.04

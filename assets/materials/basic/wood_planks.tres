@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1awwq8vbx6g4"]
+
+[ext_resource type="Texture2D" uid="uid://cyooovtrnt1mc" path="res://assets/textures/materials/wood_planks.png" id="1_xawdk"]
+
+[resource]
+albedo_color = Color(0.2959762, 0.108274095, 4.813075e-08, 1)
+albedo_texture = ExtResource("1_xawdk")

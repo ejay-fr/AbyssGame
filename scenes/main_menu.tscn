@@ -44,7 +44,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
-menus = [NodePath("menus/play"), NodePath("")]
+menus = [NodePath("menus/play")]
 
 [node name="button_list" type="VBoxContainer" parent="main_menu" unique_id=1198278933]
 layout_mode = 1
