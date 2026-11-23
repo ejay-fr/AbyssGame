@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbwohfdhjrifl" path="res://scripts/world/game_world.gd" id="1_bl13t"]
 [ext_resource type="PackedScene" uid="uid://dsesg26ji4wb0" path="res://prefabs/player/player.tscn" id="1_errlg"]
-[ext_resource type="PackedScene" uid="uid://fw6u3i87866a" path="res://assets/maps/intro_map/intro_map.tscn" id="2_lpvoh"]
+[ext_resource type="PackedScene" path="res://assets/maps/intro_map/intro_map.tscn" id="2_lpvoh"]
 [ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="4_74lek"]
 [ext_resource type="PackedScene" uid="uid://cfnr4m24meu5w" path="res://prefabs/props/buoy.tscn" id="5_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="5_lpvoh"]
