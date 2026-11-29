@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 #-- References
 @onready var swimming_controller : SwimmingController = $swimming_controller
+@onready var head : PlayerLook = $head
 
 #-- Movement
 var walk_speed : float = 3.25

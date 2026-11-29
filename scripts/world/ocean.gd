@@ -142,8 +142,8 @@ func create_mesh(resolution : int) -> Mesh:
 	var new_mesh : PlaneMesh = PlaneMesh.new()
 
 	new_mesh.size = Vector2(
-		tile_Size + 2.0,
-		tile_Size + 2.0
+		tile_Size + 0.02,
+		tile_Size + 0.02
 	)
 
 	new_mesh.subdivide_width = resolution - 1
