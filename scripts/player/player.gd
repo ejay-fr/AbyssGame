@@ -2,6 +2,9 @@
 class_name Player
 extends CharacterBody3D
 
+#-- References
+@onready var swimming_controller : SwimmingController = $swimming_controller
+
 #-- Movement
 var walk_speed : float = 3.25
 var sprint_speed : float = 5.5
@@ -17,6 +20,7 @@ var air_acceleration : float = 1.8
 var move_speed : float = walk_speed
 var acceleration : float = ground_acceleration
 var movement_disabled : bool = false
+var input_direction : Vector2
 
 #-- References
 var game_world : GameWorld
@@ -32,9 +36,24 @@ var states : Dictionary[String, bool] = {
 
 #-- Physics
 func _physics_process(delta : float) -> void:
-	#-- Follow boat movement
 	follow_boat()
-
+	
+	#--
+	if movement_disabled:
+		return
+	
+	input_direction = Input.get_vector(
+		"Walk Left",
+		"Walk Right",
+		"Walk Forward",
+		"Walk Backward"
+	)
+	
+	#--
+	if swimming_controller.update_swimming(delta):
+		move_and_slide()
+		return
+	
 	#-- Gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -46,16 +65,8 @@ func _physics_process(delta : float) -> void:
 	#-- Acceleration
 	acceleration = ground_acceleration if is_on_floor() else air_acceleration
 
-	#-- Movement input
-	var input_dir : Vector2 = Input.get_vector(
-		"Walk Left",
-		"Walk Right",
-		"Walk Forward",
-		"Walk Backward"
-	)
-
 	var direction : Vector3 = (
-		transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)
+		transform.basis * Vector3(input_direction.x, 0.0, input_direction.y)
 	).normalized()
 
 	#-- Movement

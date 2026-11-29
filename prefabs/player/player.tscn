@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ch8gngd3cty44" path="res://scripts/player/player.gd" id="1_sxsrd"]
 [ext_resource type="Script" uid="uid://d4kykl7unu5ca" path="res://scripts/interaction/interaction_controller.gd" id="2_binfn"]
 [ext_resource type="Script" uid="uid://c2cf4ii1adsyi" path="res://scripts/player/player_look.gd" id="2_rdx4y"]
+[ext_resource type="Script" uid="uid://fyyplm55j0xq" path="res://scripts/player/swimming_controller.gd" id="3_klv5p"]
 [ext_resource type="Script" uid="uid://co4g67hvn7ib7" path="res://scripts/player/camera_bob.gd" id="4_binfn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ma0f6"]
@@ -18,6 +19,11 @@ script = ExtResource("1_sxsrd")
 script = ExtResource("2_binfn")
 player = NodePath("..")
 interact_ray = NodePath("../head/camera_bob/camera/interact_ray")
+
+[node name="swimming_controller" type="Node" parent="." unique_id=1302136987]
+script = ExtResource("3_klv5p")
+vertical_swim_speed = 2.15
+surface_exit_height = 0.11
 
 [node name="nametag" type="Label3D" parent="." unique_id=1919363665]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0866845, 0)

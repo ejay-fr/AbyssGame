@@ -9,3 +9,4 @@ extends Node3D
 func _ready() -> void:
 	ocean.target = player
 	player.game_world = self
+	player.swimming_controller.ocean = ocean

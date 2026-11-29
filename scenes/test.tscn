@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="4_74lek"]
 [ext_resource type="PackedScene" uid="uid://cfnr4m24meu5w" path="res://prefabs/props/buoy.tscn" id="5_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="5_lpvoh"]
+[ext_resource type="Environment" uid="uid://dfo46m1buxeb2" path="res://assets/environments/intro_level_environment.tres" id="7_at5dv"]
 
 [node name="game_world" type="Node3D" unique_id=896353136]
 script = ExtResource("1_bl13t")
@@ -39,6 +40,9 @@ submerge_depth = 0.2
 
 [node name="player" parent="." unique_id=1403892586 instance=ExtResource("1_errlg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1801186, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1972224518]
+environment = ExtResource("7_at5dv")
 
 [editable path="boat"]
 [editable path="buoy"]
