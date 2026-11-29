@@ -1,7 +1,17 @@
-extends Control
+extends Node
 
 #-- Variables
 @export var menus : Array[TabContainer] #--todo make a menu class
+
+#--
+@onready var menu_music : AudioStreamPlayer = $menu_music
+@onready var anim_player : AnimationPlayer = $anim_player
+
+#-- GD Methods
+func _ready() -> void:
+	menu_music.volume_db = -80.0
+	menu_music.play()
+	anim_player.play("startup")
 
 #-- Methods
 func show_menu(menu_name : String) -> void:

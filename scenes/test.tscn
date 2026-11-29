@@ -13,12 +13,13 @@ script = ExtResource("1_bl13t")
 
 [node name="intro_map" parent="." unique_id=1566018632 instance=ExtResource("2_lpvoh")]
 
-[node name="ocean" parent="." unique_id=948018561 node_paths=PackedStringArray("target") instance=ExtResource("5_lpvoh")]
+[node name="ocean" parent="." unique_id=948018561 node_paths=PackedStringArray("target", "regions") instance=ExtResource("5_lpvoh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 target = NodePath("..")
 high_lod = 128
 mid_lod = 64
 low_lod = 16
+regions = [NodePath("../intro_map/ocean_region")]
 
 [node name="boat" parent="." unique_id=175605955 instance=ExtResource("4_74lek")]
 transform = Transform3D(0.027804509, 0, 0.99961346, 0, 1, 0, -0.99961346, 0, 0.027804509, -0.14319897, 1.3500271, 11.274958)
@@ -44,5 +45,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1801186, 0)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1972224518]
 environment = ExtResource("7_at5dv")
 
+[editable path="intro_map"]
 [editable path="boat"]
 [editable path="buoy"]

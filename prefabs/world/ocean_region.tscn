@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cs5egcagbpuvx"]
+
+[ext_resource type="Script" uid="uid://dfa054xnyrpk3" path="res://scripts/world/ocean_region.gd" id="1_hv8nn"]
+
+[node name="ocean_region" type="Node3D" unique_id=1500063317]
+script = ExtResource("1_hv8nn")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4d7nwr07o5d"]
+
+[ext_resource type="Script" uid="uid://dtlskochdqnst" path="res://scripts/audio/sound_bank.gd" id="1_yyih5"]
+
+[node name="sound_bank" type="Node" unique_id=701069265]
+script = ExtResource("1_yyih5")

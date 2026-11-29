@@ -6,6 +6,10 @@ extends Node
 signal entered(speed : float)
 signal exited
 
+#-- References
+@onready var water_loop : AudioStreamPlayer = $under_water_loop
+@onready var splash_bank : SoundBank = $splash_bank
+
 #-- Swimming
 @export_category("Swimming")
 @export var swim_speed : float = 2.5
@@ -52,6 +56,7 @@ func update_swimming(delta : float) -> bool:
 		if is_swimming:
 			is_swimming = false
 			entry_timer = 0.0
+			water_loop.playing = false
 			exited.emit()
 		return false
 	
@@ -67,11 +72,14 @@ func update_swimming(delta : float) -> bool:
 			
 			#--
 			var entry_speed : float = maxf(-player.velocity.y, 0.0)
+			splash_bank.play_random()
+			water_loop.playing = true
 			entered.emit(entry_speed)
 	else:
 		if depth <= -surface_exit_height:
 			is_swimming = false
 			entry_timer = 0.0
+			water_loop.playing = false
 			exited.emit()
 	if not is_swimming:
 		return false

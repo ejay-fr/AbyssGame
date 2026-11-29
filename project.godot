@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://bpwt0eacwyyu3"
 
+[autoload]
+
+PixelationLayer="*uid://du6nkp3ve86b6"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -26,7 +30,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/unibuilder/plugin.cfg")
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
 
 [file_customization]
 

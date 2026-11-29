@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://bdfcbotyadfvc"]
+[gd_resource type="ShaderMaterial" format=4 uid="uid://bdfcbotyadfvc"]
 
 [ext_resource type="Shader" uid="uid://078mhjqxyf72" path="res://shaders/water.gdshader" id="1_gv4yc"]
 
@@ -27,11 +27,14 @@ shader = ExtResource("1_gv4yc")
 shader_parameter/deep_color = Color(0.0059424182, 0.042478554, 0.08381165, 1)
 shader_parameter/shallow_color = Color(0.04, 0.32, 0.38, 1)
 shader_parameter/crest_color = Color(0.07517082, 0.43651325, 0.52987885, 1)
-shader_parameter/ocean_time = 0.0
+shader_parameter/ocean_time = 191.52165511114862
 shader_parameter/wave_height = 0.5
 shader_parameter/wave_length = 24.0
 shader_parameter/wave_speed = 0.4770000226575
 shader_parameter/steepness = 3.03
+shader_parameter/region_count = 0
+shader_parameter/region_data = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/region_settings = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/normal_map_1 = SubResource("NoiseTexture2D_l1di3")
 shader_parameter/normal_map_2 = SubResource("NoiseTexture2D_ivumv")
 shader_parameter/distortion_map = SubResource("NoiseTexture2D_iwvrk")

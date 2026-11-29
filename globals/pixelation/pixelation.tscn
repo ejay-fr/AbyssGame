@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d4acjgsq2njtt"]
+
+[ext_resource type="Shader" uid="uid://hkoxfwe5n652" path="res://shaders/pixelate.gdshader" id="1_3f6ur"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ma0f6"]
+shader = ExtResource("1_3f6ur")
+shader_parameter/dithering = 4.0
+
+[node name="dither_layer" type="ColorRect" unique_id=1936009367]
+z_index = 6
+material = SubResource("ShaderMaterial_ma0f6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
