@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cmx0beef7noi8" path="res://prefabs/light/blinking_color_changing_light.tscn" id="6_lpvoh"]
 [ext_resource type="Environment" uid="uid://dfo46m1buxeb2" path="res://assets/environments/intro_level_environment.tres" id="7_at5dv"]
 
-[node name="game_world" type="Node3D" unique_id=896353136]
+[node name="game_world" type="Node3D" unique_id=896353136 node_paths=PackedStringArray("environment")]
 script = ExtResource("1_bl13t")
+environment = NodePath("environment")
 
 [node name="intro_map" parent="." unique_id=1566018632 instance=ExtResource("2_lpvoh")]
 
@@ -32,12 +33,12 @@ ocean = NodePath("../../intro_map/ocean")
 [node name="player" parent="." unique_id=1403892586 instance=ExtResource("1_errlg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.559443, 10.12567, 27.52649)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1972224518]
+[node name="environment" type="WorldEnvironment" parent="." unique_id=1972224518]
 environment = ExtResource("7_at5dv")
 
 [node name="blinking_color_changing_light" parent="." unique_id=647197919 instance=ExtResource("6_lpvoh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.25987, 17.142502, -36.670647)
-light_color = Color(0, 1, 0, 1)
+light_color = Color(1, 0, 0, 1)
 light_volumetric_fog_energy = 16.0
 omni_range = 10.399
 change_time = 1.5

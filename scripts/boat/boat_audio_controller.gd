@@ -18,7 +18,14 @@ extends Node
 @export var volume_smoothing : float = 2.0
 
 #--
+@export_category("Ballast Turn Setup")
+@export var turning_volume : float = 0.0
+@export var turning_fade_speed : float = 4.0
+@export var turning_silent_volume = -80.0
+
+#--
 @onready var engine_sound : AudioStreamPlayer3D = $"../boat_sounds/engine"
+@onready var turn_sound : AudioStreamPlayer3D = $"../boat_sounds/ballast_turn"
 
 #-- GD Methods
 func _ready() -> void:
@@ -28,6 +35,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	update_engine_audio(delta)
+	update_turning_audio(delta)
 
 #-- Public Methods
 func update_engine_audio(delta : float) -> void:
@@ -55,4 +63,18 @@ func update_engine_audio(delta : float) -> void:
 		engine_sound.volume_db,
 		target_volume,
 		1.0 - exp(-volume_smoothing * delta)
+	)
+
+func update_turning_audio(delta : float) -> void:
+	var target_volume : float = turning_silent_volume
+	
+	#--
+	if absf(boat.controls.rudder_angle) > 0.01:
+		target_volume = turning_volume
+	
+	#--
+	turn_sound.volume_db = lerpf(
+		turn_sound.volume_db,
+		target_volume,
+		clampf(turning_fade_speed * delta, 0.0, 1.0)
 	)

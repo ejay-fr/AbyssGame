@@ -11,7 +11,7 @@ const WATER_EMISSION : Color = 0x081011
 #--
 @onready var ocean : Ocean = $intro_map/ocean
 @onready var player : Player = $player
-@onready var environment : WorldEnvironment = $WorldEnvironment
+@export var environment : WorldEnvironment
 
 #--
 var original_fog_albedo : Color
@@ -19,6 +19,9 @@ var original_fog_emission : Color
 
 #--
 func _ready() -> void:
+	environment.environment.volumetric_fog_enabled = true
+	
+	#--
 	ocean.target = player
 	player.game_world = self
 	player.swimming_controller.ocean = ocean
