@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cmx0beef7noi8"]
+
+[ext_resource type="Script" uid="uid://d1s6jtroo84nu" path="res://scripts/light/blinking_color_changing_light.gd" id="1_iq8ub"]
+
+[node name="blinking_color_changing_light" type="OmniLight3D" unique_id=647197919]
+script = ExtResource("1_iq8ub")
+
+[node name="timer" type="Timer" parent="." unique_id=1764245462]
+one_shot = true

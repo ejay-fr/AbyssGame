@@ -3,12 +3,23 @@
 [ext_resource type="Script" uid="uid://bd4sofxi43kox" path="res://scripts/main_menu/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Environment" uid="uid://dfo46m1buxeb2" path="res://assets/environments/intro_level_environment.tres" id="2_tbmy8"]
 [ext_resource type="AudioStream" uid="uid://dldsxbagvqpry" path="res://assets/audio/ui/ui_player_joined.ogg" id="3_8ln24"]
-[ext_resource type="PackedScene" uid="uid://d4acjgsq2njtt" path="res://globals/pixelation/pixelation.tscn" id="3_jk1qb"]
+[ext_resource type="FontFile" uid="uid://dlnockijnrek0" path="res://assets/fonts/share_tech/ShareTech-Regular.ttf" id="4_5dd4i"]
 [ext_resource type="AudioStream" uid="uid://d4bpux8fa1cco" path="res://assets/audio/ui/ui_player_left.ogg" id="4_rtw2f"]
 [ext_resource type="AudioStream" uid="uid://cuhopt3l3cryi" path="res://assets/audio/ui/ui_new_lobby_chat.ogg" id="5_oa1go"]
 [ext_resource type="AudioStream" uid="uid://b2gatvdfcew7l" path="res://assets/audio/ui/ui_error.ogg" id="6_rtw2f"]
 [ext_resource type="AudioStream" uid="uid://clb11auxcxbpt" path="res://assets/audio/music/ABYSS.ogg" id="7_oa1go"]
 [ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="8_tbmy8"]
+[ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="10_5dd4i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqtwk"]
+bg_color = Color(0, 0, 0, 0.25882354)
+
+[sub_resource type="Theme" id="Theme_gv4yc"]
+default_font = ExtResource("4_5dd4i")
+Button/colors/font_hover_color = Color(0.9490196, 0.9490196, 0, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_iqtwk")
+Button/styles/hover = SubResource("StyleBoxFlat_iqtwk")
+Button/styles/normal = SubResource("StyleBoxFlat_iqtwk")
 
 [sub_resource type="Animation" id="Animation_tbmy8"]
 length = 0.001
@@ -106,8 +117,6 @@ environment = ExtResource("2_tbmy8")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="dither_layer" parent="." unique_id=1936009367 instance=ExtResource("3_jk1qb")]
-
 [node name="blackout" type="ColorRect" parent="." unique_id=1193989358]
 z_index = 5
 anchors_preset = 15
@@ -132,6 +141,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_gv4yc")
 
 [node name="button_list" type="VBoxContainer" parent="2D" unique_id=1198278933]
 layout_mode = 1
@@ -149,7 +159,8 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="2D/button_list" unique_id=1817904947]
 layout_mode = 2
-text = "Abyss"
+theme_override_font_sizes/font_size = 55
+text = "abyss..."
 horizontal_alignment = 1
 
 [node name="play" type="Button" parent="2D/button_list" unique_id=1391218881]
@@ -208,4 +219,13 @@ bus = &"Music"
 [node name="anim_player" type="AnimationPlayer" parent="." unique_id=427293426]
 libraries/ = SubResource("AnimationLibrary_tbmy8")
 
+[node name="boat" parent="." unique_id=175605955 instance=ExtResource("10_5dd4i")]
+transform = Transform3D(0.6264248, 0, 0.7794819, 0, 1, 0, -0.7794819, 0, 0.6264248, 9.627925, 0, -20.692038)
+
+[node name="buoyancy_controller" parent="boat" index="3" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
+ocean = NodePath("../../3D/ocean")
+
 [connection signal="pressed" from="2D/button_list/play" to="." method="_on_play_pressed"]
+
+[editable path="boat"]
+[editable path="boat/boat_imp"]

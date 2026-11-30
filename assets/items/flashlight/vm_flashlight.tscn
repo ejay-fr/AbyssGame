@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://beo884hwxdnk4"]
+
+[ext_resource type="PackedScene" uid="uid://brmlo4d683jli" path="res://assets/items/flashlight/flashlight_imp.blend" id="1_r4bvx"]
+
+[node name="vm_flashlight" type="Node3D" unique_id=1676210593]
+
+[node name="flashlight_imp" parent="." unique_id=1057850032 instance=ExtResource("1_r4bvx")]
+transform = Transform3D(-1, 3.821371e-15, -8.742278e-08, 8.742278e-08, 4.371139e-08, -1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="lense" parent="flashlight_imp" index="1" unique_id=970274592]
+transparency = 0.29
+
+[node name="light" type="SpotLight3D" parent="flashlight_imp" unique_id=2062853191]
+transform = Transform3D(1, -8.742278e-08, 8.742278e-08, 8.742277e-08, -4.371139e-08, -1, 8.7422784e-08, 1, -4.371138e-08, 0, 0.674914, 2.9501429e-08)
+light_color = Color(0.7136436, 0.6829266, 0.083377056, 1)
+light_energy = 2.409
+light_volumetric_fog_energy = 5.931
+spot_range = 7.598
+spot_attenuation = 0.87
+spot_angle = 47.720257
+spot_angle_attenuation = 6.498015
+
+[editable path="flashlight_imp"]
