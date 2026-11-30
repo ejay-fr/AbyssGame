@@ -122,6 +122,8 @@ texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_
 
 [node name="intro_map" type="Node3D" unique_id=1566018632]
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2144034275]
+
 [node name="ambience" type="Node" parent="." unique_id=516707935]
 
 [node name="ocean_waves" type="AudioStreamPlayer" parent="ambience" unique_id=565269600]

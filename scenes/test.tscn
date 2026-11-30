@@ -11,28 +11,39 @@ script = ExtResource("1_bl13t")
 
 [node name="intro_map" parent="." unique_id=1566018632 instance=ExtResource("2_lpvoh")]
 
-[node name="ocean_region" parent="intro_map" index="8" unique_id=1500063317]
+[node name="DirectionalLight3D" parent="intro_map" index="3" unique_id=1851316251]
+visible = false
+
+[node name="ocean_region" parent="intro_map" index="7" unique_id=1500063317]
 wave_strength = 0.165
 blend_distance = 43.837
 
-[node name="ocean" parent="intro_map" index="9" unique_id=948018561 node_paths=PackedStringArray("target")]
+[node name="ocean" parent="intro_map" index="8" unique_id=948018561 node_paths=PackedStringArray("target")]
 target = NodePath("../../player")
 
 [node name="boat" parent="." unique_id=175605955 instance=ExtResource("4_74lek")]
-transform = Transform3D(0.027804509, 0, 0.99961346, 0, 1, 0, -0.99961346, 0, 0.027804509, -0.14319897, 1.3500271, 11.274958)
-mass = 25.366
-engine_force = 76.0
+transform = Transform3D(0.027804509, 0, 0.99961346, 0, 1, 0, -0.99961346, 0, 0.027804509, 21.918264, -0.1854465, 27.650604)
+mass = 25.0
+engine_force = 40.0
 reverse_force = 21.0
-steering_torque = 15.0
+steering_torque = 28.665
 
 [node name="buoyancy_controller" parent="boat" index="1" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
 ocean = NodePath("../../intro_map/ocean")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="boat" unique_id=122504696]
+transform = Transform3D(0.027804501, 0, -0.9996132, 0, 1, 0, 0.9996132, 0, 0.027804501, 0.42587948, 1.4009757, 11.155563)
+light_color = Color(0.77714455, 0.7569083, 0.7129789, 1)
+light_energy = 0.402
+light_volumetric_fog_energy = 16.0
+omni_range = 11.547
+
 [node name="player" parent="." unique_id=1403892586 instance=ExtResource("1_errlg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1801186, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.559443, 10.12567, 27.52649)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1972224518]
 environment = ExtResource("7_at5dv")
 
 [editable path="intro_map"]
 [editable path="boat"]
+[editable path="boat/boat_imp"]

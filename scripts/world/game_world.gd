@@ -5,10 +5,17 @@ extends Node3D
 const FOG_NORMAL_DENSITY : float = 0.0688
 const FOG_WATER_DENSITY : float = 0.1075
 
+const WATER_ALBEDO : Color = 0x282c30
+const WATER_EMISSION : Color = 0x081011
+
 #--
 @onready var ocean : Ocean = $intro_map/ocean
 @onready var player : Player = $player
 @onready var environment : WorldEnvironment = $WorldEnvironment
+
+#--
+var original_fog_albedo : Color
+var original_fog_emission : Color
 
 #--
 func _ready() -> void:
@@ -17,6 +24,8 @@ func _ready() -> void:
 	player.swimming_controller.ocean = ocean
 	
 	#--
+	original_fog_albedo = environment.environment.volumetric_fog_albedo
+	original_fog_emission = environment.environment.volumetric_fog_emission
 	environment.environment.volumetric_fog_density = FOG_NORMAL_DENSITY
 	
 	#--
@@ -29,8 +38,12 @@ func _ready() -> void:
 	
 	player.swimming_controller.camera_submerged.connect(func() -> void:
 		environment.environment.volumetric_fog_density = FOG_WATER_DENSITY
+		environment.environment.volumetric_fog_albedo = WATER_ALBEDO
+		environment.environment.volumetric_fog_emission = WATER_EMISSION
 	)
 	
 	player.swimming_controller.camera_surfaced.connect(func() -> void:
 		environment.environment.volumetric_fog_density = FOG_NORMAL_DENSITY
+		environment.environment.volumetric_fog_albedo = original_fog_albedo
+		environment.environment.volumetric_fog_emission = original_fog_emission
 	)

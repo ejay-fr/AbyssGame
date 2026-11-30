@@ -23,6 +23,8 @@ var local_player : Player
 
 #--
 func _physics_process(_delta : float) -> void:
+	#$AnimatableBody3D.global_position = global_position
+	
 	if is_instance_valid(local_player):
 		propulsion = Input.get_axis("Walk Backward", "Walk Forward")
 		torque = Input.get_axis("Walk Right", "Walk Left")
