@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b7af8lrp3oxdh"]
+
+[ext_resource type="Texture2D" uid="uid://bfrjdb2y2ynq2" path="res://assets/textures/materials/rusted_metal.jpg" id="1_kmjek"]
+
+[resource]
+albedo_texture = ExtResource("1_kmjek")
+metallic_specular = 0.0
+texture_filter = 2

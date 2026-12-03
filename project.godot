@@ -30,7 +30,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/func_godot/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [file_customization]
 
@@ -44,8 +44,13 @@ folder_colors={
 "res://prefabs/": "yellow",
 "res://scenes/": "yellow",
 "res://scripts/": "yellow",
-"res://shaders/": "yellow"
+"res://shaders/": "yellow",
+"res://trenchbroom/": "pink"
 }
+
+[func_godot]
+
+model_point_class_save_path="trenchbroom/models"
 
 [fusion]
 

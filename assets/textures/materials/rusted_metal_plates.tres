@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://coe4pvniclyqf"]
+
+[ext_resource type="Texture2D" uid="uid://bvmvxhro7l4kg" path="res://assets/textures/materials/rusted_metal_plates.jpg" id="1_5rjtt"]
+
+[resource]
+albedo_texture = ExtResource("1_5rjtt")
+metallic_specular = 0.0
+texture_filter = 2

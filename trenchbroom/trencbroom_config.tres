@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TrenchBroomGameConfig" format=3 uid="uid://bfbht7m1k6qq"]
+
+[ext_resource type="Resource" uid="uid://b4xhdj0e16lop" path="res://addons/func_godot/game_config/trenchbroom/tb_face_tag_clip.tres" id="1_n6yt3"]
+[ext_resource type="Resource" uid="uid://ca7377sfgj074" path="res://addons/func_godot/game_config/trenchbroom/tb_face_tag_skip.tres" id="2_1hcul"]
+[ext_resource type="Resource" uid="uid://bkjxc54mmdhbo" path="res://addons/func_godot/game_config/trenchbroom/tb_face_tag_origin.tres" id="3_iuuwc"]
+[ext_resource type="Resource" uid="uid://itsbtnj6wsg6" path="res://trenchbroom/abyss_fgd.tres" id="4_n6yt3"]
+[ext_resource type="Texture2D" uid="uid://btlwv7g7gjy6p" path="res://assets/props/trash/trash_can_small/textures/trash_can.png" id="5_1hcul"]
+[ext_resource type="Script" uid="uid://cx44c4vnq8bt5" path="res://addons/func_godot/src/trenchbroom/trenchbroom_game_config.gd" id="6_0erjo"]
+
+[resource]
+script = ExtResource("6_0erjo")
+game_name = "Abyss"
+icon = ExtResource("5_1hcul")
+fgd_file = ExtResource("4_n6yt3")
+metadata/_custom_type_script = "uid://cx44c4vnq8bt5"

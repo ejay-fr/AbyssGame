@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bnu81ygg2e6af"]
+
+[ext_resource type="Texture2D" uid="uid://bwrj43vw2samb" path="res://assets/textures/materials/grass_sparse.jpg" id="1_b3yj2"]
+
+[resource]
+albedo_texture = ExtResource("1_b3yj2")
+metallic_specular = 0.0
+texture_filter = 2

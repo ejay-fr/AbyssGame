@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dxh5ju32q2ppa"]
+
+[ext_resource type="PackedScene" uid="uid://btkarvb24804t" path="res://assets/props/trash/trash_can_small/trash_can_small_imp.blend" id="1_6m232"]
+
+[node name="trash_can_small_static" type="Node3D" unique_id=256627695]
+
+[node name="trash_can_small_imp" parent="." unique_id=1207331750 instance=ExtResource("1_6m232")]

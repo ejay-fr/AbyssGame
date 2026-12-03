@@ -19,6 +19,7 @@ radius = 0.3
 physics_interpolation_mode = 2
 collision_layer = 2
 collision_mask = 7
+floor_snap_length = 1.0
 platform_on_leave = 2
 script = ExtResource("1_sxsrd")
 
@@ -57,12 +58,13 @@ player = NodePath("..")
 script = ExtResource("4_binfn")
 player = NodePath("../..")
 bob_frequency = 8.0
-bob_amplitude = 0.04
+bob_amplitude = 0.06
 
 [node name="camera" type="Camera3D" parent="head/camera_bob" unique_id=1795232886]
 
 [node name="interact_ray" type="RayCast3D" parent="head/camera_bob/camera" unique_id=217226615]
 target_position = Vector3(0, 0, -2.5)
+collide_with_areas = true
 
 [node name="vm_flashlight" parent="head/camera_bob/camera" unique_id=1676210593 instance=ExtResource("11_30gqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, -0.3, 0)

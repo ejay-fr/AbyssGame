@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://lnd4pay76f5p"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_htvdj"]
+[ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="2_e78ct"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="2_h1sem"]
+
+[resource]
+script = ExtResource("2_h1sem")
+target_map_editor = 1
+rotation_offset = Vector3(0, -180, 0)
+scene_file = ExtResource("2_e78ct")
+classname = "boat"
+description = "The boat that the player drives"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"trenchbroom/models/boat.glb\", \"scale\": 32.0 }",
+"size": AABB(-8, -8, -8, 8, 8, 8)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

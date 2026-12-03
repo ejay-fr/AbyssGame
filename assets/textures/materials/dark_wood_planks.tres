@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://da6d8b80gjnjm"]
+
+[ext_resource type="Texture2D" uid="uid://br1yjflhj7ucu" path="res://assets/textures/materials/dark_wood_planks.jpg" id="1_riy6t"]
+
+[resource]
+albedo_texture = ExtResource("1_riy6t")
+metallic_specular = 0.0
+texture_filter = 2

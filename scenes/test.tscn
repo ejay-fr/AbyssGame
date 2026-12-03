@@ -27,7 +27,7 @@ target = NodePath("../../player")
 transform = Transform3D(0.027804509, 0, 0.99961346, 0, 1, 0, -0.99961346, 0, 0.027804509, 21.918264, -0.1854465, 27.650604)
 mass = 25.0
 
-[node name="buoyancy_controller" parent="boat" index="3" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
+[node name="buoyancy_controller" parent="boat" index="34" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
 ocean = NodePath("../../intro_map/ocean")
 
 [node name="player" parent="." unique_id=1403892586 instance=ExtResource("1_errlg")]
@@ -45,4 +45,5 @@ change_time = 1.5
 
 [editable path="intro_map"]
 [editable path="boat"]
+[editable path="boat/seats/boat_seat"]
 [editable path="boat/boat_imp"]

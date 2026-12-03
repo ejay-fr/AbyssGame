@@ -1,0 +1,14 @@
+{
+"classname" "worldspawn"
+"_tb_mod" "trenchbroom;assets"
+"mapversion" "220"
+"_generator" "J.A.C.K. 1.1.3773 Freeware (vpQuake3)"
+{
+( 512 512 16 ) ( 512 512 0 ) ( 512 -512 16 ) materials/grass_sparse [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -512 -512 16 ) ( -512 -512 0 ) ( -512 512 16 ) materials/grass_sparse [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 512 -512 16 ) ( 512 -512 0 ) ( -512 -512 16 ) materials/grass_sparse [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -512 512 16 ) ( -512 512 0 ) ( 512 512 16 ) materials/grass_sparse [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -512 512 0 ) ( -512 -512 0 ) ( 512 512 0 ) materials/grass_sparse [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( -512 -512 16 ) ( -512 512 16 ) ( 512 -512 16 ) materials/grass_sparse [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 0.5 0.5
+}
+}

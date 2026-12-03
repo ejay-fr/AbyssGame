@@ -1,0 +1,89 @@
+// Game: Abyss
+// Format: Valve
+// entity 0
+{
+"classname" "worldspawn"
+"_tb_mod" "assets;trenchbroom"
+"mapversion" "220"
+"_generator" "J.A.C.K. 1.1.3773 Freeware (vpQuake3)"
+// brush 0
+{
+( -512 -512 16 ) ( -512 -512 0 ) ( -512 512 16 ) materials/dark_wood_planks [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 512 -512 16 ) ( 512 -512 0 ) ( -512 -512 16 ) materials/dark_wood_planks [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -512 512 0 ) ( -512 -512 0 ) ( 512 512 0 ) materials/dark_wood_planks [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( -512 -512 16 ) ( -512 512 16 ) ( 512 -512 16 ) materials/dark_wood_planks [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 0.5 0.5
+( -512 512 16 ) ( -512 512 0 ) ( 512 512 16 ) materials/dark_wood_planks [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 512 512 16 ) ( 512 512 0 ) ( 512 -512 16 ) materials/dark_wood_planks [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 1
+{
+( -128 -112 128 ) ( -128 -128 128 ) ( -128 -128 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -128 -128 128 ) ( 128 -128 128 ) ( 128 -128 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 128 -128 16 ) ( 128 -112 16 ) ( -128 -112 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( -128 -112 128 ) ( 128 -112 128 ) ( 128 -128 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 128 -112 16 ) ( 128 -112 128 ) ( -128 -112 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 128 -128 128 ) ( 128 -112 128 ) ( 128 -112 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+// brush 2
+{
+( -128 128 128 ) ( -128 112 128 ) ( -128 112 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -128 112 128 ) ( 128 112 128 ) ( 128 112 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 128 112 16 ) ( 128 128 16 ) ( -128 128 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( -128 128 128 ) ( 128 128 128 ) ( 128 112 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 128 128 16 ) ( 128 128 128 ) ( -128 128 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 128 112 128 ) ( 128 128 128 ) ( 128 128 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 3
+{
+( -128 112 128 ) ( -128 -112 128 ) ( -128 -112 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( -128 -112 128 ) ( -112 -112 128 ) ( -112 -112 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 270 1 1
+( -112 -112 16 ) ( -112 112 16 ) ( -128 112 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 90 1 1
+( -128 112 128 ) ( -112 112 128 ) ( -112 -112 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 270 1 1
+( -112 112 16 ) ( -112 112 128 ) ( -128 112 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( -112 -112 128 ) ( -112 112 128 ) ( -112 112 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 270 1 1
+}
+// brush 4
+{
+( 112 -32 128 ) ( 112 -112 128 ) ( 112 -112 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( 112 -112 128 ) ( 128 -112 128 ) ( 128 -112 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 270 1 1
+( 128 -112 16 ) ( 128 -32 16 ) ( 112 -32 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 90 1 1
+( 112 -32 128 ) ( 128 -32 128 ) ( 128 -112 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 270 1 1
+( 128 -32 16 ) ( 128 -32 128 ) ( 112 -32 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( 128 -112 128 ) ( 128 -32 128 ) ( 128 -32 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 270 1 1
+}
+// brush 5
+{
+( 112 112 128 ) ( 112 32 128 ) ( 112 32 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 112 32 128 ) ( 128 32 128 ) ( 128 32 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 128 32 16 ) ( 128 112 16 ) ( 112 112 16 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 112 112 128 ) ( 128 112 128 ) ( 128 32 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 128 112 16 ) ( 128 112 128 ) ( 112 112 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 128 32 128 ) ( 128 112 128 ) ( 128 112 16 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 6
+{
+( 112 32 128 ) ( 112 -32 128 ) ( 112 -32 112 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 112 -32 128 ) ( 128 -32 128 ) ( 128 -32 112 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 128 -32 112 ) ( 128 32 112 ) ( 112 32 112 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 112 32 128 ) ( 128 32 128 ) ( 128 -32 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 128 32 112 ) ( 128 32 128 ) ( 112 32 128 ) materials/rusted_metal_plates [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( 128 -32 128 ) ( 128 32 128 ) ( 128 32 112 ) materials/rusted_metal_plates [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+// brush 7
+{
+( -144 0 224 ) ( -144 -144 144 ) ( -144 144 144 ) materials/rusted_metal [ 0 1 0 0 ] [ 0 0 -1 32 ] 180 1 1
+( -144 0 224 ) ( 144 0 224 ) ( 144 -144 144 ) materials/rusted_metal [ 1.0000000000000002 0 0 16 ] [ 0 1.0000000000000002 0 0 ] 180 1 1
+( 144 -144 144 ) ( 144 144 144 ) ( -144 144 144 ) materials/rusted_metal [ 1 0 0 16 ] [ 0 -1 0 0 ] 180 1 1
+( 144 0 224 ) ( -144 0 224 ) ( -144 144 144 ) materials/rusted_metal [ 1.0000000000000002 0 0 16 ] [ 0 1.0000000000000002 0 -96 ] 180 1 1
+( 144 0 224 ) ( 144 144 144 ) ( 144 -144 144 ) materials/rusted_metal [ 0 1 0 0 ] [ 0 0 -1 32 ] 180 1 1
+}
+// brush 8
+{
+( -144 144 144 ) ( -144 -144 144 ) ( -144 -144 128 ) materials/rusted_metal [ 0 -1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -144 -144 144 ) ( 144 -144 144 ) ( 144 -144 128 ) materials/rusted_metal [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 144 -144 128 ) ( 144 144 128 ) ( -144 144 128 ) materials/rusted_metal [ -1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( -144 144 144 ) ( 144 144 144 ) ( 144 -144 144 ) materials/rusted_metal [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 144 144 128 ) ( 144 144 144 ) ( -144 144 144 ) materials/rusted_metal [ -1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 144 -144 144 ) ( 144 144 144 ) ( 144 144 128 ) materials/rusted_metal [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}

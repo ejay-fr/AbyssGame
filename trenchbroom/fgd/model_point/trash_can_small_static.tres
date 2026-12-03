@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://bhodinyx3s1up"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_5ldir"]
+[ext_resource type="PackedScene" uid="uid://dxh5ju32q2ppa" path="res://assets/props/trash/trash_can_small/trash_can_small_static.tscn" id="2_nvpok"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_41275"]
+
+[resource]
+script = ExtResource("3_41275")
+target_map_editor = 1
+generate_size_property = true
+scene_file = ExtResource("2_nvpok")
+classname = "trash_can_small_static"
+description = "Trashcan small model, not a rigid body so it stays in place"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"trenchbroom/models/trash_can_small_static.glb\", \"scale\": 32.0 }",
+"size": AABB(-12, -12, 0, 12, 12, 23)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

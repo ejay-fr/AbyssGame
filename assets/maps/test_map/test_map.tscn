@@ -1,0 +1,312 @@
+[gd_scene format=4 uid="uid://bgafc50i7b4ac"]
+
+[ext_resource type="Script" uid="uid://bbwohfdhjrifl" path="res://scripts/world/game_world.gd" id="1_eh7hr"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_wrs2v"]
+[ext_resource type="Resource" uid="uid://ctimhwsutxfw3" path="res://trenchbroom/abyss_map_settings.tres" id="2_swsii"]
+[ext_resource type="Material" uid="uid://da6d8b80gjnjm" path="res://assets/textures/materials/dark_wood_planks.tres" id="4_y5pky"]
+[ext_resource type="Material" uid="uid://b7af8lrp3oxdh" path="res://assets/textures/materials/rusted_metal.tres" id="5_0cc1w"]
+[ext_resource type="PackedScene" uid="uid://dsesg26ji4wb0" path="res://prefabs/player/player.tscn" id="5_swsii"]
+[ext_resource type="Material" uid="uid://coe4pvniclyqf" path="res://assets/textures/materials/rusted_metal_plates.tres" id="6_ddxr6"]
+[ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="7_ddxr6"]
+[ext_resource type="Shader" uid="uid://078mhjqxyf72" path="res://shaders/water.gdshader" id="8_eh7hr"]
+[ext_resource type="PackedScene" uid="uid://dxh5ju32q2ppa" path="res://assets/props/trash/trash_can_small/trash_can_small_static.tscn" id="8_tjhjx"]
+[ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="10_fpvte"]
+[ext_resource type="PackedScene" uid="uid://dbrfka0pondtu" path="res://assets/props/mooring/moor_pole/mooring_pole.tscn" id="10_rg73l"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j5jx5"]
+sky_top_color = Color(0.15855417, 0.19773602, 0.24993038, 1)
+sky_horizon_color = Color(0.51329106, 0.5216526, 0.5383848, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.5137255, 0.52156866, 0.5372549, 1)
+
+[sub_resource type="Sky" id="Sky_iyx0m"]
+sky_material = SubResource("ProceduralSkyMaterial_j5jx5")
+
+[sub_resource type="Environment" id="Environment_y5pky"]
+background_mode = 2
+sky = SubResource("Sky_iyx0m")
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0127
+volumetric_fog_albedo = Color(0.6039216, 0.6313726, 0.6627451, 1)
+volumetric_fog_emission = Color(0.12774652, 0.19369468, 0.20102209, 1)
+volumetric_fog_ambient_inject = 1.04
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rg73l"]
+_surfaces = [{
+"aabb": AABB(-16, 0, -16, 29.25, 0.59375, 20.5),
+"attribute_data": PackedByteArray("AABQQAAAAL4AAIDAAAAAvgAAgMAAAAAAAABQQAAAAAAAAJA/AAAAAAAAgMAAAAAAAACAwAAAAL4AAJA/AAAAvgAAkD8AAIBAAACQPwAAUMAAAIDAAABQwAAAgMAAAIBAAAAQQAAAAEEAAADBAAAAQQAAAMEAANDAAAAQQAAA0MAAAJA/AAAAvgAAgMAAAAC+AACAwAAAAAAAAJA/AAAAAAAAUEAAAAAAAACAwAAAAAAAAIDAAAAAvgAAUEAAAAC+AABQQAAAwLwAAIDAAADAvAAAgMAAAAAAAABQQAAAAAAAAJA/AAAAAAAAgz8AAAAAAACDPwAAwLwAAJA/AADAvAAAkD8AAIBAAACQPwAAUMAAAIM/AABQwAAAgz8AAIBAAAAQQAAAAEEAAANAAAAAQQAAA0AAANDAAAAQQAAA0MAAAJA/AADAvAAAgz8AAMC8AACDPwAAAAAAAJA/AAAAAAAAUEAAAAAAAACAwAAAAAAAAIDAAADAvAAAUEAAAMC8AABUQAAAwLwAAIDAAADAvAAAgMAAAAAAAABUQAAAAAAAAHjAAAAAAACAfsAAAAAAAIB+wAAAwLwAAHjAAADAvAAAeMAAAIBAAAB4wAAAVMAAgH7AAABUwACAfsAAAIBAAAD4wAAAAEEAgP7AAAAAQQCA/sAAANTAAAD4wAAA1MAAAHjAAADAvACAfsAAAMC8AIB+wAAAAAAAAHjAAAAAAAAAVEAAAAAAAACAwAAAAAAAAIDAAADAvAAAVEAAAMC8"),
+"format": 34359742487,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA2ADcAOAA5ADoAOAA6ADsAPAA9AD4APAA+AD8AQABBAEIAQABCAEMARABFAEYARABGAEcA"),
+"material": ExtResource("4_y5pky"),
+"name": "materials/dark_wood_planks",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 72,
+"vertex_data": PackedByteArray("AABQQQAAAD8AAIDBAACAwQAAAD8AAIDBAACAwQAAAAAAAIDBAABQQQAAAAAAAIDBAACAwQAAAAAAAJBAAACAwQAAAAAAAIDBAACAwQAAAD8AAIDBAACAwQAAAD8AAJBAAACAwQAAAAAAAJBAAABQQQAAAAAAAJBAAABQQQAAAAAAAIDBAACAwQAAAAAAAIDBAACAwQAAAD8AAJBAAACAwQAAAD8AAIDBAABQQQAAAD8AAIDBAABQQQAAAD8AAJBAAABQQQAAAD8AAJBAAABQQQAAAD8AAIDBAABQQQAAAAAAAIDBAABQQQAAAAAAAJBAAABQQQAAAAAAAJBAAACAwQAAAAAAAJBAAACAwQAAAD8AAJBAAABQQQAAAD8AAJBAAABQQQAAGD8AAINAAACAwQAAGD8AAINAAACAwQAAAD8AAINAAABQQQAAAD8AAINAAACAwQAAAD8AAJBAAACAwQAAAD8AAINAAACAwQAAGD8AAINAAACAwQAAGD8AAJBAAACAwQAAAD8AAJBAAABQQQAAAD8AAJBAAABQQQAAAD8AAINAAACAwQAAAD8AAINAAACAwQAAGD8AAJBAAACAwQAAGD8AAINAAABQQQAAGD8AAINAAABQQQAAGD8AAJBAAABQQQAAGD8AAJBAAABQQQAAGD8AAINAAABQQQAAAD8AAINAAABQQQAAAD8AAJBAAABQQQAAAD8AAJBAAACAwQAAAD8AAJBAAACAwQAAGD8AAJBAAABQQQAAGD8AAJBAAABUQQAAGD8AAIDBAACAwQAAGD8AAIDBAACAwQAAAD8AAIDBAABUQQAAAD8AAIDBAACAwQAAAD8AgHnBAACAwQAAAD8AAIDBAACAwQAAGD8AAIDBAACAwQAAGD8AgHnBAACAwQAAAD8AgHnBAABUQQAAAD8AgHnBAABUQQAAAD8AAIDBAACAwQAAAD8AAIDBAACAwQAAGD8AgHnBAACAwQAAGD8AAIDBAABUQQAAGD8AAIDBAABUQQAAGD8AgHnBAABUQQAAGD8AgHnBAABUQQAAGD8AAIDBAABUQQAAAD8AAIDBAABUQQAAAD8AgHnBAABUQQAAAD8AgHnBAACAwQAAAD8AgHnBAACAwQAAGD8AgHnBAABUQQAAGD8AgHnB/////////z//////////P/////////8//////////z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8//3////9//7//f////3//v/9/////f/+//3////9//7////9//3//P////3//f/8/////f/9//z////9//3//P/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8//3////9//7//f////3//v/9/////f/+//3////9//7////9//3//P////3//f/8/////f/9//z////9//3//P/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8//3////9//7//f////3//v/9/////f/+//3////9//7////9//3//P////3//f/8/////f/9//z////9//3//P/9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(-14, 4, -14.25, 22.75, 3, 9.25),
+"attribute_data": PackedByteArray("AABgPwAAkL8AAEhAAACQvwAASEAAAIC/AABgPwAAgL8AAGC/AACAvwAASMAAAIC/AABIwAAAkL8AAGC/AACQvwAAYD8AAEhAAABgPwAAYD8AAEhAAABgPwAASEAAAEhAAABgPwAAkL8AAEhAAACQvwAASEAAAIC/AABgPwAAgL8AAGC/AACAvwAASMAAAIC/AABIwAAAkL8AAGC/AACQvwAAYL8AAGC/AAAAwAAAwL8AAEjAAABgvwAAQL8AAEjAAABAwAAASMAAAEDAAAAAwAAAQL8AAADAAABAvwAASEAAAEC/AABgPwAAQMAAAGA/AABAwAAASEAAAEC/AADgvwAAQMAAAOC/AABAwAAAIL8AAEC/AAAgvwAAYL8AAGC/AABIwAAAYL8AAADAAADAvwAABMAAAJC/AACQPwAAkL8AAJA/AACAvwAABMAAAIC/AABgvwAAgL8AAEjAAACAvwAASMAAAJC/AABgvwAAkL8AAGA/AACQPwAAYD8AAATAAABIQAAABMAAAEhAAACQPwAAYD8AAJC/AABIQAAAkL8AAEhAAACAvwAAYD8AAIC/AAAEQAAAgL8AAJC/AACAvwAAkL8AAJC/AAAEQAAAkL8AAARAAABgvwAAED8AAMC/AACQvwAAYL8AAEC/AACQvwAAQMAAAJC/AABEwAAAED8AAFC/AAAQPwAAQL8AAJA/AABAvwAABMAAAEDAAAAEwAAAQMAAAJA/AABQvwAAUD8AAETAAABQPwAAQMAAABRAAABAvwAAFEAAAARAAABgvwAAkL8AAGC/AAAQPwAAwL8="),
+"format": 34359742487,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFwAYABkAFwAZABoAGwAcAB0AGwAdAB4AHwAgACEAHwAhACIAIwAkACUAJgAnACgAJgAoACkAKgArACwAKgAsAC0ALgAvADAALgAwADEAMgAzADQAMgA0ADUANgA3ADgANgA4ADkAOgA7ADwAPQA+AD8APQA/AEAAQQBCAEMAQQBDAEQARQBGAEcARQBHAEgASQBKAEsA"),
+"material": ExtResource("5_0cc1w"),
+"name": "materials/rusted_metal",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 76,
+"vertex_data": PackedByteArray("AACgwAAAkEAAAGDBAABgwQAAkEAAAGDBAABgwQAAgEAAAGDBAACgwAAAgEAAAGDBAABgwQAAgEAAAKDAAABgwQAAgEAAAGDBAABgwQAAkEAAAGDBAABgwQAAkEAAAKDAAABgwQAAgEAAAKDAAACgwAAAgEAAAKDAAACgwAAAgEAAAGDBAABgwQAAgEAAAGDBAACgwAAAkEAAAKDAAACgwAAAkEAAAGDBAACgwAAAgEAAAGDBAACgwAAAgEAAAKDAAACgwAAAgEAAAKDAAABgwQAAgEAAAKDAAABgwQAAkEAAAKDAAACgwAAAkEAAAKDAAACgwAAAkEAAAGDBAAAYwQAA4EAAAGDBAABgwQAAkEAAAGDBAABgwQAAkEAAAKDAAABgwQAAkEAAAGDBAAAYwQAA4EAAAGDBAAAYwQAA4EAAAKDAAABgwQAAkEAAAKDAAACgwAAAkEAAAKDAAACgwAAAkEAAAGDBAABgwQAAkEAAAGDBAAAYwQAA4EAAAKDAAAAYwQAA4EAAAGDBAACgwAAAkEAAAGDBAACgwAAAkEAAAKDAAACgwAAAkEAAAKDAAABgwQAAkEAAAKDAAAAYwQAA4EAAAKDAAAAMQQAAkEAAAGDBAACAwAAAkEAAAGDBAACAwAAAgEAAAGDBAAAMQQAAgEAAAGDBAACAwAAAgEAAAKDAAACAwAAAgEAAAGDBAACAwAAAkEAAAGDBAACAwAAAkEAAAKDAAACAwAAAgEAAAKDAAAAMQQAAgEAAAKDAAAAMQQAAgEAAAGDBAACAwAAAgEAAAGDBAAAMQQAAkEAAAKDAAAAMQQAAkEAAAGDBAAAMQQAAgEAAAGDBAAAMQQAAgEAAAKDAAAAMQQAAgEAAAKDAAACAwAAAgEAAAKDAAACAwAAAkEAAAKDAAAAMQQAAkEAAAKDAAAAMQQAAkEAAAGDBAAAwQAAA4EAAAGTBAACAwAAAkEAAAGDBAACAwAAAkEAAAKDAAACAwAAAkEAAAGDBAAAwQAAA4EAAAGTBAAAwQAAA4EAAAKjAAACAwAAAkEAAAKDAAAAMQQAAkEAAAKDAAAAMQQAAkEAAAGDBAACAwAAAkEAAAGDBAAAwQAAA4EAAAKjAAAAwQAAA4EAAAGTBAAAMQQAAkEAAAGDBAAAMQQAAkEAAAKDAAAAMQQAAkEAAAKDAAACAwAAAkEAAAKDAAAAwQAAA4EAAAKjA/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD/////////f/////////9//////////3//////////f///////f/9/////v/9//3////+//3//f////7//f/9/////v/////////8//////////z//////////P0hSSNL/f/8/SFJI0v9//z9IUkjS/3//P0hSSNL/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8//38AAP9//z+2rUjS/3//P7atSNL/f/8/tq1I0v9//z+2rUjS/3//P/9//3////+//3//f////7//f/9/////v/////8AAP+//////wAA/7//////AAD/v/////8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//7//fwAA//////9/AAD//////38AAP//////fwAA/////////3//////////f/////////9//////////3///////3//f////7//f/9/////v/9//3////+//3//f////79c9AAA////P1z0AAD///8/XPQAAP///z9nXWbd/3//P2ddZt3/f/8/Z11m3f9//z9nXWbd/3//P/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8/paVZ2v9//z+lpVna/3//P6WlWdr/f/8/paVZ2v9//z//f6KL////v/9/oov///+//3+ii////78=")
+}, {
+"aabb": AABB(-13.5, 0.5, -13.5, 22, 3.5, 8),
+"attribute_data": PackedByteArray("AACQvwAAgL8AAOC/AACAvwAA4L8AAAC+AACQvwAAAL4AAIC/AAAAvgAAkL8AAAC+AACQvwAAgL8AAIC/AACAvwAAkL8AAAC+AADgvwAAAL4AAOC/AACAvwAAkL8AAIC/AAAQwAAAgL8AADjAAACAvwAAOMAAAAC+AAAQwAAAAL4AAIC/AACAvwAAkL8AAIC/AACQvwAAAL4AAIC/AAAAvgAAEMAAAAC+AAA4wAAAAL4AADjAAACAvwAAEMAAAIC/AAA4wAAAgL8AAEDAAACAvwAAQMAAAAC+AAA4wAAAAL4AAIC/AAAAvgAAQMAAAAC+AABAwAAAgL8AAIC/AACAvwAAgL8AAIC/AABAwAAAgL8AAEDAAAAAvgAAgL8AAAC+AAA4wAAAAL4AAEDAAAAAvgAAQMAAAIC/AAA4wAAAgL8AAJC/AACAvwAAOMAAAIC/AAA4wAAAAL4AAJC/AAAAvgAAkL8AAAC+AAA4wAAAAL4AADjAAACAvwAAkL8AAIC/AACAvwAAgL8AAJC/AACAvwAAkL8AAAC+AACAvwAAAL4AAIC/AAAAvgAAQMAAAAC+AABAwAAAgL8AAIC/AACAvwAAgL8AAIC/AABAwAAAgL8AAEDAAAAAvgAAgL8AAAC+AACAvwAAAL4AAJC/AAAAvgAAkL8AAIC/AACAvwAAgL8AAOC/AACAvwAAEMAAAIC/AAAQwAAAYL8AAOC/AABgvwAAgL8AABBAAACAvwAA4D8AAJC/AADgPwAAkL8AABBAAADgvwAAYL8AABDAAABgvwAAEMAAAIC/AADgvwAAgL8AAPA/AACAvwAAoD8AAIC/AACgPwAAAL4AAPA/AAAAvgAAgL8AAAC+AACQvwAAAL4AAJC/AACAvwAAgL8AAIC/AADwPwAAAL4AAKA/AAAAvgAAoD8AAIC/AADwPwAAgL8AAGC/AACAvwAAgL8AAIC/AACAvwAAAL4AAGC/AAAAvgAAgL8AAAC+AABAwAAAAL4AAEDAAACAvwAAgL8AAIC/AACAvwAAgL8AAEDAAACAvwAAQMAAAAC+AACAvwAAAL4AAGC/AAAAvgAAgL8AAAC+AACAvwAAgL8AAGC/AACAvwAA8D8AAIC/AABgvwAAgL8AAGC/AAAAvgAA8D8AAAC+AADwPwAAAL4AAGC/AAAAvgAAYL8AAIC/AADwPwAAgL8AAABAAACAvwAA8D8AAIC/AADwPwAAAL4AAABAAAAAvgAAgL8AAAC+AABAwAAAAL4AAEDAAACAvwAAgL8AAIC/AACAvwAAgL8AAEDAAACAvwAAQMAAAAC+AACAvwAAAL4AAABAAAAAvgAA8D8AAAC+AADwPwAAgL8AAABAAACAvwAAoD8AAIC/AACAvgAAgL8AAIC+AABgvwAAoD8AAGC/AACAvwAAgD4AAIC/AACgvwAAkL8AAKC/AACQvwAAgD4AAKA/AABgvwAAgL4AAGC/AACAvgAAgL8AAKA/AACAvwAAgL4AAIC/AADAvgAAgL8AAMC+AAAAvgAAgL4AAAC+AACAvwAAAL4AAJC/AAAAvgAAkL8AAIC/AACAvwAAgL8AAIC/AACAvwAAkL8AAIC/AACQvwAAAL4AAIC/AAAAvgAAgL4AAAC+AADAvgAAAL4AAMC+AACAvwAAgL4AAIC/AADAvgAAOL8AAMC+AACAvwAAYL8AAIC/AABgvwAAOL8AAOA/AABAvwAA4D8AAIC/AADwPwAAgL8AAPA/AAA4vwAA4D8AAGA/AADgPwAAwD4AAPA/AADAPgAA8D8AAGA/AABgvwAAQL8AAGC/AACAvwAAwL4AAIC/AADAvgAAQL8AAGC/AAB4vwAAYL8AADC/AADAvgAAML8AAMC+AAB4vwAA4D8AAHC/AADwPwAAeL8AAPA/AAAwvwAA4D8AADC/AACAvwAAwD4AAIC/AABgPwAAkL8AAGA/AACQvwAAwD4AAMC+AABwvwAAwL4AADC/AABgvwAAML8AAGC/AABwvw=="),
+"format": 34359742487,
+"index_count": 282,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA2ADcAOAA5ADoAOAA6ADsAPAA9AD4APAA+AD8AQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABaAFsAXABdAF4AXABeAF8AYABhAGIAYABiAGMAZABlAGYAZABmAGcAaABpAGoAaABqAGsAbABtAG4AbABuAG8AcABxAHIAcAByAHMAdAB1AHYAdAB2AHcAeAB5AHoAeAB6AHsAfAB9AH4AfAB+AH8AgACBAIIAgACCAIMAhACFAIYAhACGAIcAiACJAIoAiACKAIsAjACNAI4AjACOAI8AkACRAJIAkACSAJMAlACVAJYAlACWAJcAmACZAJoAmACaAJsAnACdAJ4AnACeAJ8AoAChAKIAoACiAKMApAClAKYApACmAKcAqACpAKoAqACqAKsArACtAK4ArACuAK8AsACxALIAsACyALMAtAC1ALYAtAC2ALcAuAC5ALoAuAC6ALsA"),
+"material": ExtResource("6_ddxr6"),
+"name": "materials/rusted_metal_plates",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 188,
+"vertex_data": PackedByteArray("AADAwAAAgEAAAMDAAAAIwQAAgEAAAMDAAAAIwQAAAD8AAMDAAADAwAAAAD8AAMDAAAAIwQAAAD8AALDAAAAIwQAAAD8AAMDAAAAIwQAAgEAAAMDAAAAIwQAAgEAAALDAAADAwAAAAD8AALDAAAAIwQAAAD8AALDAAAAIwQAAgEAAALDAAADAwAAAgEAAALDAAAAowQAAgEAAAMDAAABQwQAAgEAAAMDAAABQwQAAAD8AAMDAAAAowQAAAD8AAMDAAAAowQAAgEAAALDAAAAowQAAgEAAAMDAAAAowQAAAD8AAMDAAAAowQAAAD8AALDAAAAowQAAAD8AALDAAABQwQAAAD8AALDAAABQwQAAgEAAALDAAAAowQAAgEAAALDAAABQwQAAgEAAAFjBAABYwQAAgEAAAFjBAABYwQAAAD8AAFjBAABQwQAAAD8AAFjBAABYwQAAAD8AALDAAABYwQAAAD8AAFjBAABYwQAAgEAAAFjBAABYwQAAgEAAALDAAABQwQAAgEAAALDAAABQwQAAgEAAAFjBAABQwQAAAD8AAFjBAABQwQAAAD8AALDAAABQwQAAAD8AALDAAABYwQAAAD8AALDAAABYwQAAgEAAALDAAABQwQAAgEAAALDAAADAwAAAgEAAAFjBAABQwQAAgEAAAFjBAABQwQAAAD8AAFjBAADAwAAAAD8AAFjBAADAwAAAAD8AAFDBAABQwQAAAD8AAFDBAABQwQAAgEAAAFDBAADAwAAAgEAAAFDBAACwwAAAgEAAAFjBAADAwAAAgEAAAFjBAADAwAAAAD8AAFjBAACwwAAAAD8AAFjBAADAwAAAAD8AALDAAADAwAAAAD8AAFjBAADAwAAAgEAAAFjBAADAwAAAgEAAALDAAACwwAAAgEAAALDAAACwwAAAgEAAAFjBAACwwAAAAD8AAFjBAACwwAAAAD8AALDAAACwwAAAAD8AALDAAADAwAAAAD8AALDAAADAwAAAgEAAALDAAACwwAAAgEAAALDAAAAIwQAAgEAAAMDAAAAowQAAgEAAAMDAAAAowQAAYEAAAMDAAAAIwQAAYEAAAMDAAAAowQAAYEAAALDAAAAIwQAAYEAAALDAAAAIwQAAYEAAAMDAAAAowQAAYEAAAMDAAAAIwQAAYEAAALDAAAAowQAAYEAAALDAAAAowQAAgEAAALDAAAAIwQAAgEAAALDAAAAAQQAAgEAAAMDAAACwQAAAgEAAAMDAAACwQAAAAD8AAMDAAAAAQQAAAD8AAMDAAACwQAAAAD8AALDAAACwQAAAAD8AAMDAAACwQAAAgEAAAMDAAACwQAAAgEAAALDAAAAAQQAAAD8AALDAAACwQAAAAD8AALDAAACwQAAAgEAAALDAAAAAQQAAgEAAALDAAABAwAAAgEAAAFjBAABgwAAAgEAAAFjBAABgwAAAAD8AAFjBAABAwAAAAD8AAFjBAABgwAAAAD8AALDAAABgwAAAAD8AAFjBAABgwAAAgEAAAFjBAABgwAAAgEAAALDAAABAwAAAgEAAALDAAABAwAAAgEAAAFjBAABAwAAAAD8AAFjBAABAwAAAAD8AALDAAABAwAAAAD8AALDAAABgwAAAAD8AALDAAABgwAAAgEAAALDAAABAwAAAgEAAALDAAAAAQQAAgEAAAFjBAABAwAAAgEAAAFjBAABAwAAAAD8AAFjBAAAAQQAAAD8AAFjBAAAAQQAAAD8AAFDBAABAwAAAAD8AAFDBAABAwAAAgEAAAFDBAAAAQQAAgEAAAFDBAAAIQQAAgEAAAFjBAAAAQQAAgEAAAFjBAAAAQQAAAD8AAFjBAAAIQQAAAD8AAFjBAAAAQQAAAD8AALDAAAAAQQAAAD8AAFjBAAAAQQAAgEAAAFjBAAAAQQAAgEAAALDAAAAIQQAAgEAAALDAAAAIQQAAgEAAAFjBAAAIQQAAAD8AAFjBAAAIQQAAAD8AALDAAAAIQQAAAD8AALDAAAAAQQAAAD8AALDAAAAAQQAAgEAAALDAAAAIQQAAgEAAALDAAACwQAAAgEAAAMDAAAAAvwAAgEAAAMDAAAAAvwAAYEAAAMDAAACwQAAAYEAAAMDAAAAAvwAAYEAAALDAAACwQAAAYEAAALDAAACwQAAAYEAAAMDAAAAAvwAAYEAAAMDAAACwQAAAYEAAALDAAAAAvwAAYEAAALDAAAAAvwAAgEAAALDAAACwQAAAgEAAALDAAAAAvwAAgEAAAMDAAACAvwAAgEAAAMDAAACAvwAAAD8AAMDAAAAAvwAAAD8AAMDAAACAvwAAAD8AALDAAACAvwAAAD8AAMDAAACAvwAAgEAAAMDAAACAvwAAgEAAALDAAAAAvwAAgEAAALDAAAAAvwAAgEAAAMDAAAAAvwAAAD8AAMDAAAAAvwAAAD8AALDAAAAAvwAAAD8AALDAAACAvwAAAD8AALDAAACAvwAAgEAAALDAAAAAvwAAgEAAALDAAACAvwAAOEAAAMDAAACAvwAAgEAAAMDAAABAwAAAgEAAAMDAAABAwAAAOEAAAMDAAACAvwAAQEAAALDAAACAvwAAgEAAALDAAACAvwAAgEAAAMDAAACAvwAAOEAAAMDAAABAwAAAQEAAALDAAACAvwAAQEAAALDAAACAvwAAOEAAAMDAAABAwAAAOEAAAMDAAABAwAAAQEAAALDAAABAwAAAgEAAALDAAACAvwAAgEAAALDAAACAvwAAQEAAALDAAABAwAAA0D8AAMDAAABAwAAAAD8AAMDAAACAvwAAAD8AAMDAAACAvwAA0D8AAMDAAACAvwAAwD8AALDAAACAvwAA0D8AAMDAAACAvwAAAD8AAMDAAACAvwAAAD8AALDAAACAvwAAwD8AALDAAABAwAAAwD8AALDAAABAwAAA0D8AAMDAAACAvwAA0D8AAMDAAACAvwAAwD8AALDAAACAvwAAAD8AALDAAABAwAAAAD8AALDAAABAwAAAwD8AALDA/////////z//////////P/////////8//////////z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z////9//3//P////3//f/8/////f/9//z////9//3//P/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v////3//f/8/////f/9//z////9//3//P////3//f/8//3//f////7//f/9/////v/9//3////+//3//f////7//////////P/////////8//////////z//////////P/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z8AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v////3//f/8/////f/9//z////9//3//P////3//f/8//3//f////7//f/9/////v/9//3////+//3//f////7//////////P/////////8//////////z//////////P/9/AAD/f/8//38AAP9//z//fwAA/3//P/9/AAD/f/8//3//f////7//f/9/////v/9//3////+//3//f////7//////////P/////////8//////////z//////////PwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//3//f////7//f/9/////v/9//3////+//3//f////7//////////P/////////8//////////z//////////PwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//z////9//3//P////3//f/8/////f/9//z//f/9/////v/9//3////+//3//f////7//f/9/////v/////////8//////////z//////////P/////////8//3//f////7//f/9/////v/9//3////+//3//f////7//////////P/////////8//////////z//////////PwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//z////9//3//P////3//f/8/////f/9//z//f/9/////v/9//3////+//3//f////7//f/9/////v/////////8//////////z//////////P/////////8//38AAP9//z//fwAA/3//P/9/AAD/f/8//38AAP9//z//f/9/////v/9//3////+//3//f////7//f/9/////v/////////8//////////z//////////P/////////8/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//7////9//3//P////3//f/8/////f/9//z////9//3//P/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z////9//////////3//////////f/////////9///////9/mRn//////3+ZGf//////f5kZ//////9/mRn//////3//f////7//f/9/////v/9//3////+//3//f////7//////////P/////////8//////////z//////////P////3//////////f/////////9//////////3///////39l5v9//7//f2Xm/3//v/9/Zeb/f/+//39l5v9//7//f/9/////v/9//3////+//3//f////7//f/9/////vw==")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_h3x44"]
+points = PackedVector3Array(13, 0.5, 4.5, 13, 0, 4.5, -16, 0.5, 4.5, -16, 0, 4.5, 13, 0.5, -16, 13, 0, -16, -16, 0.5, -16, -16, 0, -16)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8xhal"]
+points = PackedVector3Array(13, 0.59375, 4.5, 13, 0.5, 4.5, -16, 0.59375, 4.5, -16, 0.5, 4.5, 13, 0.59375, 4.09375, 13, 0.5, 4.09375, -16, 0.59375, 4.09375, -16, 0.5, 4.09375)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_57v1l"]
+points = PackedVector3Array(13.25, 0.59375, -15.59375, 13.25, 0.5, -15.59375, -16, 0.59375, -15.59375, -16, 0.5, -15.59375, 13.25, 0.59375, -16, 13.25, 0.5, -16, -16, 0.59375, -16, -16, 0.5, -16)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p8mqa"]
+points = PackedVector3Array(-5, 4.5, -5, -5, 4, -5, -14, 4.5, -5, -14, 4, -5, -5, 4.5, -14, -5, 4, -14, -14, 4.5, -14, -14, 4, -14)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1mnip"]
+points = PackedVector3Array(-6, 4, -5.5, -6, 0.5, -5.5, -8.5, 4, -5.5, -8.5, 0.5, -5.5, -6, 4, -6, -6, 0.5, -6, -8.5, 4, -6, -8.5, 0.5, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0ftdv"]
+points = PackedVector3Array(-5, 4.5, -5, -9.499999, 7, -5, -13.999999, 4.5, -5, -5, 4.5, -14, -9.499999, 7, -14, -13.999999, 4.5, -14)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d3swy"]
+points = PackedVector3Array(-10.5, 4, -5.5, -10.5, 0.5, -5.5, -13, 4, -5.5, -13, 0.5, -5.5, -10.5, 4, -6, -10.5, 0.5, -6, -13, 4, -6, -13, 0.5, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pul2y"]
+points = PackedVector3Array(-13, 4, -5.5, -13, 0.5, -5.5, -13.5, 4, -5.5, -13.5, 0.5, -5.5, -13, 4, -13.5, -13, 0.5, -13.5, -13.5, 4, -13.5, -13.5, 0.5, -13.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_44xvo"]
+points = PackedVector3Array(-6, 4, -13, -6, 0.5, -13, -13, 4, -13, -13, 0.5, -13, -6, 4, -13.5, -6, 0.5, -13.5, -13, 4, -13.5, -13, 0.5, -13.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2kdfq"]
+points = PackedVector3Array(-5.5, 4, -5.5, -5.5, 0.5, -5.5, -6, 4, -5.5, -6, 0.5, -5.5, -5.5, 4, -13.5, -5.5, 0.5, -13.5, -6, 4, -13.5, -6, 0.5, -13.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jdewa"]
+points = PackedVector3Array(-8.5, 4, -5.5, -8.5, 3.5, -5.5, -10.5, 4, -5.5, -10.5, 3.5, -5.5, -8.5, 4, -6, -8.5, 3.5, -6, -10.5, 4, -6, -10.5, 3.5, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l3g85"]
+points = PackedVector3Array(8.75, 4.5, -5, 8.75, 4, -5, -4, 4.5, -5, -4, 4, -5, 8.75, 4.5, -14, 8.75, 4, -14, -4, 4.5, -14, -4, 4, -14)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_y0fwu"]
+points = PackedVector3Array(8, 4, -5.5, 8, 0.5, -5.5, 5.5, 4, -5.5, 5.5, 0.5, -5.5, 8, 4, -6, 8, 0.5, -6, 5.5, 4, -6, 5.5, 0.5, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0tsc5"]
+points = PackedVector3Array(8.75, 4.5, -5, 2.75, 7, -5.2500005, -4.0000005, 4.5, -4.9999995, 8.75, 4.5, -14, 2.7499998, 6.9999995, -14.249999, -4.0000005, 4.5, -13.999999)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r5o20"]
+points = PackedVector3Array(-3, 4, -5.5, -3, 0.5, -5.5, -3.5, 4, -5.5, -3.5, 0.5, -5.5, -3, 4, -13.5, -3, 0.5, -13.5, -3.5, 4, -13.5, -3.5, 0.5, -13.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_os35y"]
+points = PackedVector3Array(8, 4, -13, 8, 0.5, -13, -3, 4, -13, -3, 0.5, -13, 8, 4, -13.5, 8, 0.5, -13.5, -3, 4, -13.5, -3, 0.5, -13.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p6x0c"]
+points = PackedVector3Array(8.5, 4, -5.5, 8.5, 0.5, -5.5, 8, 4, -5.5, 8, 0.5, -5.5, 8.5, 4, -13.5, 8.5, 0.5, -13.5, 8, 4, -13.5, 8, 0.5, -13.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_12tef"]
+points = PackedVector3Array(5.5, 4, -5.5, 5.5, 3.5, -5.5, -0.5, 4, -5.5, -0.5, 3.5, -5.5, 5.5, 4, -6, 5.5, 3.5, -6, -0.5, 4, -6, -0.5, 3.5, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_js4fa"]
+points = PackedVector3Array(-0.5, 4, -5.5, -0.5, 0.5, -5.5, -1, 4, -5.5, -1, 0.5, -5.5, -0.5, 4, -6, -0.5, 0.5, -6, -1, 4, -6, -1, 0.5, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wkcxg"]
+points = PackedVector3Array(-1, 2.9999998, -5.5, -3, 2.9999998, -5.5, -1, 4, -5.5, -3, 4, -5.5, -1, 2.8749998, -6, -3, 2.8749998, -6, -1, 4, -6, -3, 4, -6)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gitx4"]
+points = PackedVector3Array(-1, 1.5, -5.5, -3, 1.5, -5.5, -1, 0.5, -5.5, -3, 0.5, -5.5, -1, 1.625, -6, -3, 1.625, -6, -1, 0.5, -6, -3, 0.5, -6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_iwvrk"]
+noise_type = 3
+frequency = 0.004
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iwvrk"]
+noise = SubResource("FastNoiseLite_iwvrk")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_l1di3"]
+noise = SubResource("FastNoiseLite_iwvrk")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ivumv"]
+noise = SubResource("FastNoiseLite_iwvrk")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fpvte"]
+render_priority = 0
+shader = ExtResource("8_eh7hr")
+shader_parameter/deep_color = Color(0.0059424182, 0.042478554, 0.08381165, 1)
+shader_parameter/shallow_color = Color(0.04, 0.32, 0.38, 1)
+shader_parameter/crest_color = Color(0.07517082, 0.43651325, 0.52987885, 1)
+shader_parameter/ocean_time = 1124.5359600003799
+shader_parameter/wave_height = -0.175
+shader_parameter/wave_length = 27.04
+shader_parameter/wave_speed = 1.182
+shader_parameter/steepness = 3.03
+shader_parameter/region_count = 0
+shader_parameter/region_data = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/region_settings = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/normal_map_1 = SubResource("NoiseTexture2D_l1di3")
+shader_parameter/normal_map_2 = SubResource("NoiseTexture2D_ivumv")
+shader_parameter/distortion_map = SubResource("NoiseTexture2D_iwvrk")
+shader_parameter/normal_scale_1 = 0.12800000538148
+shader_parameter/normal_scale_2 = 0.33300001511898003
+shader_parameter/normal_strength = 1.125
+shader_parameter/normal_speed_1 = 0.025
+shader_parameter/normal_speed_2 = 0.015
+shader_parameter/distortion_scale = 0.008
+shader_parameter/distortion_strength = 8.0
+shader_parameter/refraction_strength = 0.015
+shader_parameter/absorption_strength = 0.35
+shader_parameter/shallow_alpha = 0.12
+shader_parameter/roughness_value = 0.0
+shader_parameter/fresnel_strength = 2.305
+shader_parameter/crest_strength = 0.0
+
+[node name="test_map" type="Node3D" unique_id=1109666452 node_paths=PackedStringArray("ocean", "environment")]
+script = ExtResource("1_eh7hr")
+ocean = NodePath("ocean")
+environment = NodePath("WorldEnvironment")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2006948664]
+environment = SubResource("Environment_y5pky")
+
+[node name="player" parent="." unique_id=1403892586 instance=ExtResource("5_swsii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.214056, 1.2092203, -1.1932034)
+
+[node name="FuncGodotMap" type="Node3D" parent="." unique_id=2097194471]
+script = ExtResource("1_wrs2v")
+local_map_file = "uid://cv8uiwmlyaie4"
+map_settings = ExtResource("2_swsii")
+metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
+
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=1319158242]
+collision_mask = 0
+
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1627316016]
+mesh = SubResource("ArrayMesh_rg73l")
+
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=665237203]
+shape = SubResource("ConvexPolygonShape3D_h3x44")
+
+[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=469527225]
+shape = SubResource("ConvexPolygonShape3D_8xhal")
+
+[node name="entity_0_brush_2_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=762503120]
+shape = SubResource("ConvexPolygonShape3D_57v1l")
+
+[node name="entity_0_brush_3_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=874781782]
+shape = SubResource("ConvexPolygonShape3D_p8mqa")
+
+[node name="entity_0_brush_4_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1577688131]
+shape = SubResource("ConvexPolygonShape3D_1mnip")
+
+[node name="entity_0_brush_5_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=217133729]
+shape = SubResource("ConvexPolygonShape3D_0ftdv")
+
+[node name="entity_0_brush_6_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=484792177]
+shape = SubResource("ConvexPolygonShape3D_d3swy")
+
+[node name="entity_0_brush_7_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=2030659347]
+shape = SubResource("ConvexPolygonShape3D_pul2y")
+
+[node name="entity_0_brush_8_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1911465140]
+shape = SubResource("ConvexPolygonShape3D_44xvo")
+
+[node name="entity_0_brush_9_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1459741255]
+shape = SubResource("ConvexPolygonShape3D_2kdfq")
+
+[node name="entity_0_brush_10_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1764784200]
+shape = SubResource("ConvexPolygonShape3D_jdewa")
+
+[node name="entity_0_brush_11_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1357034074]
+shape = SubResource("ConvexPolygonShape3D_l3g85")
+
+[node name="entity_0_brush_12_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=546062243]
+shape = SubResource("ConvexPolygonShape3D_y0fwu")
+
+[node name="entity_0_brush_13_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=399307718]
+shape = SubResource("ConvexPolygonShape3D_0tsc5")
+
+[node name="entity_0_brush_14_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1453736211]
+shape = SubResource("ConvexPolygonShape3D_r5o20")
+
+[node name="entity_0_brush_15_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1521737924]
+shape = SubResource("ConvexPolygonShape3D_os35y")
+
+[node name="entity_0_brush_16_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=209274675]
+shape = SubResource("ConvexPolygonShape3D_p6x0c")
+
+[node name="entity_0_brush_17_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=40026138]
+shape = SubResource("ConvexPolygonShape3D_12tef")
+
+[node name="entity_0_brush_18_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=639551517]
+shape = SubResource("ConvexPolygonShape3D_js4fa")
+
+[node name="entity_0_brush_19_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=2081185217]
+shape = SubResource("ConvexPolygonShape3D_wkcxg")
+
+[node name="entity_0_brush_20_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1548230811]
+shape = SubResource("ConvexPolygonShape3D_gitx4")
+
+[node name="entity_1_trash_can_small_static" parent="FuncGodotMap" unique_id=256627695 instance=ExtResource("8_tjhjx")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -12.125, 0.5, -12.125)
+
+[node name="entity_2_boat" parent="FuncGodotMap" unique_id=175605955 instance=ExtResource("10_fpvte")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -3, 0, 8.25)
+
+[node name="entity_3_mooring_pole" parent="FuncGodotMap" unique_id=1359298523 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.5, 0.5, 3.75)
+
+[node name="entity_4_mooring_pole" parent="FuncGodotMap" unique_id=1695815367 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11.75, 0.5, 3.75)
+
+[node name="entity_5_mooring_pole" parent="FuncGodotMap" unique_id=1967720726 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7.75, 0.5, 3.75)
+
+[node name="entity_6_mooring_pole" parent="FuncGodotMap" unique_id=842342126 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.75, 0.5, 3.75)
+
+[node name="entity_7_mooring_pole" parent="FuncGodotMap" unique_id=1290141009 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.25, 0.5, 3.75)
+
+[node name="entity_8_mooring_pole" parent="FuncGodotMap" unique_id=1165293272 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.25, 0.5, 3.75)
+
+[node name="entity_9_mooring_pole" parent="FuncGodotMap" unique_id=389821034 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.25, 0.5, 3.75)
+
+[node name="entity_10_mooring_pole" parent="FuncGodotMap" unique_id=536308038 instance=ExtResource("10_rg73l")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.5, 0.5, 3.75)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=215973095]
+transform = Transform3D(0.81367666, 0.34447473, -0.4682601, 0, 0.8055149, 0.5925756, 0.5813178, -0.48216495, 0.65542865, 0, 6.560809, 0)
+light_color = Color(0.7833614, 0.8249735, 0.64885944, 1)
+shadow_enabled = true
+
+[node name="ocean" parent="." unique_id=948018561 node_paths=PackedStringArray("target") instance=ExtResource("7_ddxr6")]
+target = NodePath("../player")
+ocean_material = SubResource("ShaderMaterial_fpvte")

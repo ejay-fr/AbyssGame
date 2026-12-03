@@ -4,6 +4,7 @@ extends RigidBody3D
 
 #-- References
 @onready var controls : BoatInputcontroller = $input_controller
+@onready var buoyancy_controller : BuoyancyController = $buoyancy_controller
 
 #-- Movement
 @export_category("Boat Movement")

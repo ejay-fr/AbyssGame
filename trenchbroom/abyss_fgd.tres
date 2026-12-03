@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" format=3 uid="uid://itsbtnj6wsg6"]
+
+[ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_ahqrg"]
+[ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_bxx7p"]
+[ext_resource type="Resource" uid="uid://bhodinyx3s1up" path="res://trenchbroom/fgd/model_point/trash_can_small_static.tres" id="2_lx878"]
+[ext_resource type="Resource" uid="uid://lnd4pay76f5p" path="res://trenchbroom/fgd/model_point/boat.tres" id="3_jogun"]
+[ext_resource type="Resource" uid="uid://dknnnkfcqd2y1" path="res://trenchbroom/fgd/model_point/mooring_pole.tres" id="4_in31i"]
+
+[resource]
+script = ExtResource("1_bxx7p")
+fgd_name = "Abyss"
+base_fgd_files = Array[Resource]([ExtResource("1_ahqrg")])
+entity_definitions = Array[Resource]([ExtResource("2_lx878"), ExtResource("3_jogun"), ExtResource("4_in31i")])
+metadata/_custom_type_script = "uid://drlmgulwbjwqu"

@@ -1,6 +1,9 @@
 class_name GameWorld
 extends Node3D
 
+#-- References
+@onready var player : Player = $player
+
 #--
 const FOG_NORMAL_DENSITY : float = 0.0688
 const FOG_WATER_DENSITY : float = 0.1075
@@ -9,9 +12,9 @@ const WATER_ALBEDO : Color = 0x282c30
 const WATER_EMISSION : Color = 0x081011
 
 #--
-@onready var ocean : Ocean = $intro_map/ocean
-@onready var player : Player = $player
+@export var ocean : Ocean
 @export var environment : WorldEnvironment
+@onready var boat : Boat = $FuncGodotMap/entity_2_boat
 
 #--
 var original_fog_albedo : Color
@@ -30,6 +33,9 @@ func _ready() -> void:
 	original_fog_albedo = environment.environment.volumetric_fog_albedo
 	original_fog_emission = environment.environment.volumetric_fog_emission
 	environment.environment.volumetric_fog_density = FOG_NORMAL_DENSITY
+	
+	#--
+	boat.buoyancy_controller.ocean = ocean
 	
 	#--
 	player.swimming_controller.entered.connect(func(_p) -> void:

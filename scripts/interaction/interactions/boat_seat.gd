@@ -30,7 +30,10 @@ func interact(player : Player) -> void:
 
 	if occupied or entering:
 		return
-
+	
+	#--
+	print("interacted with seat")
+	
 	#--
 	local_player = player
 	entering = true

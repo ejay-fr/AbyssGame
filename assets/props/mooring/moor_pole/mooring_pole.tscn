@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dbrfka0pondtu"]
+
+[ext_resource type="PackedScene" uid="uid://cgsnnploai2le" path="res://assets/props/mooring/moor_pole/moor_pole_imp.blend" id="1_axlfk"]
+
+[node name="mooring_pole" type="Node3D" unique_id=1359298523]
+
+[node name="moor_pole_imp" parent="." unique_id=1650528715 instance=ExtResource("1_axlfk")]

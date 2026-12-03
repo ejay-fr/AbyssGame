@@ -11,7 +11,7 @@ albedo_color = Color(0.88464767, 0.8224657, 0, 1)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_fmhg2"]
 height = 0.15
 
-[node name="boat_seat" type="StaticBody3D" unique_id=2083420852]
+[node name="boat_seat" type="Area3D" unique_id=1265461863]
 script = ExtResource("1_yavt2")
 
 [node name="mesh" type="MeshInstance3D" parent="." unique_id=793512083]
