@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cvdmkicvpivdo"]
+
+[ext_resource type="PackedScene" uid="uid://ch1e4ba1uqyoe" path="res://assets/props/appliance/fridge/fridge_imp.blend" id="1_ratlu"]
+
+[node name="fridge_static" type="Node3D" unique_id=1090844313]
+
+[node name="fridge_imp" parent="." unique_id=483445495 instance=ExtResource("1_ratlu")]

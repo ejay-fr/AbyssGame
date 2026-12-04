@@ -11,6 +11,7 @@ signal camera_surfaced
 #-- References
 @onready var water_loop : AudioStreamPlayer = $under_water_loop
 @onready var splash_bank : SoundBank = $splash_bank
+@onready var no_gear_effect : ColorRect = $underwater_effect/no_gear
 @onready var player : Player = get_parent()
 
 #-- Swimming

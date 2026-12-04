@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ce7m86vjo37as"]
 
 [ext_resource type="Script" uid="uid://bd4sofxi43kox" path="res://scripts/main_menu/main_menu.gd" id="1_l6cm7"]
-[ext_resource type="Environment" uid="uid://dfo46m1buxeb2" path="res://assets/environments/intro_level_environment.tres" id="2_tbmy8"]
 [ext_resource type="AudioStream" uid="uid://dldsxbagvqpry" path="res://assets/audio/ui/ui_player_joined.ogg" id="3_8ln24"]
 [ext_resource type="FontFile" uid="uid://dlnockijnrek0" path="res://assets/fonts/share_tech/ShareTech-Regular.ttf" id="4_5dd4i"]
 [ext_resource type="AudioStream" uid="uid://d4bpux8fa1cco" path="res://assets/audio/ui/ui_player_left.ogg" id="4_rtw2f"]
@@ -10,6 +9,27 @@
 [ext_resource type="AudioStream" uid="uid://clb11auxcxbpt" path="res://assets/audio/music/ABYSS.ogg" id="7_oa1go"]
 [ext_resource type="PackedScene" uid="uid://b07oqdv3ijw1v" path="res://prefabs/world/ocean.tscn" id="8_tbmy8"]
 [ext_resource type="PackedScene" uid="uid://cqwljibgml5w6" path="res://prefabs/world/boat.tscn" id="10_5dd4i"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j5jx5"]
+sky_top_color = Color(0.15855417, 0.19773602, 0.24993038, 1)
+sky_horizon_color = Color(0.51329106, 0.5216526, 0.5383848, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.5137255, 0.52156866, 0.5372549, 1)
+
+[sub_resource type="Sky" id="Sky_iyx0m"]
+sky_material = SubResource("ProceduralSkyMaterial_j5jx5")
+
+[sub_resource type="Environment" id="Environment_jk1qb"]
+background_mode = 2
+sky = SubResource("Sky_iyx0m")
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0688
+volumetric_fog_albedo = Color(0.6039216, 0.6313726, 0.6627451, 1)
+volumetric_fog_emission = Color(0.12774652, 0.19369468, 0.20102209, 1)
+volumetric_fog_ambient_inject = 1.04
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqtwk"]
 bg_color = Color(0, 0, 0, 0.25882354)
@@ -111,7 +131,7 @@ script = ExtResource("1_l6cm7")
 menus = [NodePath("2D/menus/play")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1805493228]
-environment = ExtResource("2_tbmy8")
+environment = SubResource("Environment_jk1qb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=580774699]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -145,16 +165,13 @@ theme = SubResource("Theme_gv4yc")
 
 [node name="button_list" type="VBoxContainer" parent="2D" unique_id=1198278933]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
+anchors_preset = 4
 anchor_top = 0.5
-anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -46.5
-offset_right = -24.0
-offset_bottom = 46.5
-grow_horizontal = 0
+offset_left = 14.81
+offset_top = -54.5
+offset_right = 173.81
+offset_bottom = 54.5
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="2D/button_list" unique_id=1817904947]
@@ -222,10 +239,12 @@ libraries/ = SubResource("AnimationLibrary_tbmy8")
 [node name="boat" parent="." unique_id=175605955 instance=ExtResource("10_5dd4i")]
 transform = Transform3D(0.6264248, 0, 0.7794819, 0, 1, 0, -0.7794819, 0, 0.6264248, 9.627925, 0, -20.692038)
 
-[node name="buoyancy_controller" parent="boat" index="3" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
+[node name="buoyancy_controller" parent="boat" index="2" unique_id=1372181750 node_paths=PackedStringArray("ocean")]
 ocean = NodePath("../../3D/ocean")
 
 [connection signal="pressed" from="2D/button_list/play" to="." method="_on_play_pressed"]
 
 [editable path="boat"]
+[editable path="boat/ladder"]
+[editable path="boat/seats/boat_seat"]
 [editable path="boat/boat_imp"]

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://dblgfjc8n0aqm"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_hty7g"]
+[ext_resource type="PackedScene" uid="uid://ddsh16wprqx0c" path="res://assets/props/bottle/beer_bottle/beer_bottle_static.tscn" id="2_hty7g"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="3_n4ec8"]
+
+[resource]
+script = ExtResource("3_n4ec8")
+target_map_editor = 1
+generate_size_property = true
+scene_file = ExtResource("2_hty7g")
+classname = "beer_bottle_static"
+description = "Beer bottle model, not a rigid body so it stays in place"
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"model": "{\"path\": \"trenchbroom/models/beer_bottle_static.glb\", \"scale\": 32.0 }",
+"size": AABB(-3, -3, 0, 3, 3, 17)
+})
+metadata/_custom_type_script = "uid://ldfqjtq0br35"

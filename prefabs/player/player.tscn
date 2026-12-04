@@ -10,7 +10,24 @@
 [ext_resource type="AudioStream" uid="uid://kyqpepxwkaq2" path="res://assets/audio/water/water_splash_01.ogg" id="6_30gqm"]
 [ext_resource type="AudioStream" uid="uid://dbortupx4knrc" path="res://assets/audio/water/water_splash_02.ogg" id="7_hvqk4"]
 [ext_resource type="AudioStream" uid="uid://bcpf7cbem3x6y" path="res://assets/audio/water/water_splash_03.ogg" id="8_b6byk"]
+[ext_resource type="Shader" uid="uid://dpg65tf6831ry" path="res://shaders/underwater_effect_no_gear.gdshader" id="9_hvqk4"]
 [ext_resource type="PackedScene" uid="uid://beo884hwxdnk4" path="res://assets/items/flashlight/vm_flashlight.tscn" id="11_30gqm"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b6byk"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hvqk4"]
+noise = SubResource("FastNoiseLite_b6byk")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l183m"]
+shader = ExtResource("9_hvqk4")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_hvqk4")
+shader_parameter/tint = Color(0.2080997, 0.37437624, 0.54448545, 1)
+shader_parameter/distortion_strength = 0.0430000020425
+shader_parameter/wave_speed = 1.48400007049
+shader_parameter/noise_scale = 0.39800001564512
+shader_parameter/detail_strength = 0.35
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ma0f6"]
 radius = 0.3
@@ -32,6 +49,27 @@ interact_ray = NodePath("../head/camera_bob/camera/interact_ray")
 script = ExtResource("3_klv5p")
 vertical_swim_speed = 2.15
 surface_exit_height = 0.11
+
+[node name="underwater_effect" type="Control" parent="swimming_controller" unique_id=2146573207]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="no_gear" type="ColorRect" parent="swimming_controller/underwater_effect" unique_id=1677762778]
+visible = false
+material = SubResource("ShaderMaterial_l183m")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="swimming_controller/underwater_effect" unique_id=1247807585]
+copy_mode = 2
 
 [node name="under_water_loop" type="AudioStreamPlayer" parent="swimming_controller" unique_id=2133685992]
 stream = ExtResource("4_iylwk")

@@ -78,9 +78,8 @@ func update_visualization() -> void:
 	)
 
 	var material : StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = Color(0.1, 0.7, 1.0, 0.15)
+	material.albedo_color = Color(0.102, 0.698, 1.0, 0.059)
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	material.no_depth_test = true
 

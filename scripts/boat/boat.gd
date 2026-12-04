@@ -59,6 +59,8 @@ func update_input() -> void:
 		controls.set_rudder_angle(
 			steering_input * controls.max_rudder_angle
 		)
+	else:
+		controls.set_rudder_angle(0.0)
 
 
 func update_propulsion() -> void:

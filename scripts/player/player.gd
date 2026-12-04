@@ -31,12 +31,18 @@ var last_boat_transform : Transform3D
 #-- States
 var states : Dictionary[String, bool] = {
 	"sprinting" : false,
-	"crouching" : false
+	"crouching" : false,
+	"climbing" : false,
 }
 
 
 #-- Physics
 func _physics_process(delta : float) -> void:
+	if states.climbing:
+		_apply_ladder()
+		return
+	
+	#--
 	follow_boat()
 	
 	#--
@@ -142,6 +148,24 @@ func update_boat_attachment() -> void:
 	if detected_boat != null and current_boat != detected_boat:
 		attach_to_boat(detected_boat)
 
+#--
+func _apply_ladder() -> void:
+	if !states.climbing: return
+	
+	#--
+	velocity.x = 0
+	velocity.z = 0
+	
+	#--
+	if Input.is_action_pressed("Walk Forward"):
+		velocity.y = walk_speed
+	elif Input.is_action_just_pressed("Walk Backward"):
+		velocity.y = -walk_speed
+	else:
+		velocity.y = 0
+	
+	#--
+	move_and_slide()
 
 #-- Movement Control
 func enable_movement() -> void:

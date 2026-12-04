@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bwaqjfh7vgihc"]
+
+[ext_resource type="PackedScene" uid="uid://d3vl0qmttuvx1" path="res://assets/props/pallet/small_pallet_imp.blend" id="1_k58lm"]
+
+[node name="small_pallet_static" type="Node3D" unique_id=1193068215]
+
+[node name="small_pallet_imp" parent="." unique_id=872446014 instance=ExtResource("1_k58lm")]

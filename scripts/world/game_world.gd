@@ -14,14 +14,19 @@ const WATER_EMISSION : Color = 0x081011
 #--
 @export var ocean : Ocean
 @export var environment : WorldEnvironment
-@onready var boat : Boat = $FuncGodotMap/entity_2_boat
 
 #--
+var boat : Boat
 var original_fog_albedo : Color
 var original_fog_emission : Color
 
 #--
 func _ready() -> void:
+	for other in $map.get_children():
+		if other is Boat:
+			boat = other
+			break
+	
 	environment.environment.volumetric_fog_enabled = true
 	
 	#--
@@ -49,10 +54,12 @@ func _ready() -> void:
 		environment.environment.volumetric_fog_density = FOG_WATER_DENSITY
 		environment.environment.volumetric_fog_albedo = WATER_ALBEDO
 		environment.environment.volumetric_fog_emission = WATER_EMISSION
+		player.swimming_controller.no_gear_effect.show()
 	)
 	
 	player.swimming_controller.camera_surfaced.connect(func() -> void:
 		environment.environment.volumetric_fog_density = FOG_NORMAL_DENSITY
 		environment.environment.volumetric_fog_albedo = original_fog_albedo
 		environment.environment.volumetric_fog_emission = original_fog_emission
+		player.swimming_controller.no_gear_effect.hide()
 	)

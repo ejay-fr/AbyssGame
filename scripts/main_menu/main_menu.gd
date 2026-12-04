@@ -48,7 +48,7 @@ func _get_menu(menu_name : String) -> TabContainer:
 func _on_play_pressed() -> void:
 	show_menu("play")
 	#-- move this
-	get_tree().change_scene_to_file("res://scenes/test.tscn")
+	get_tree().change_scene_to_file("res://assets/maps/demo/demo_intro.tscn")
 
 
 func _on_coop_pressed() -> void:
